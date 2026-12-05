@@ -4,28 +4,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EnglishUp — Speak English with Confidence</title>
+<meta name="description" content="EnglishUp helps you build real English skills, speak confidently and unlock new opportunities.">
+<title>EnglishUp — English for What's Next</title>
 
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 
-/* =========================
-   GLOBAL STYLES
-========================= */
+/* =========================================
+   01. GLOBAL SETTINGS
+========================================= */
 
 :root {
-    --primary: #6558E8;
-    --primary-dark: #5145CF;
-    --navy: #171936;
-    --text: #33354D;
-    --muted: #777A92;
-    --background: #F8F8FF;
+    --navy: #101326;
+    --navy-light: #191D36;
+    --purple: #A99AFF;
+    --purple-dark: #7866E8;
     --white: #FFFFFF;
-    --lavender: #EFEDFF;
+    --cream: #F7F7F4;
+    --gray: #A4A6B7;
+    --border: rgba(255,255,255,0.12);
+    --dark-text: #17192D;
 }
 
 * {
@@ -39,9 +41,9 @@ html {
 }
 
 body {
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    color: var(--text);
-    background: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--dark-text);
     overflow-x: hidden;
 }
 
@@ -51,659 +53,865 @@ a {
 }
 
 .container {
-    width: 90%;
-    max-width: 1180px;
+    width: 88%;
+    max-width: 1250px;
     margin: auto;
 }
 
-/* =========================
-   NAVIGATION
-========================= */
+.section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--purple-dark);
+    margin-bottom: 23px;
+    display: block;
+}
 
-header {
-    width: 100%;
-    padding: 22px 0;
-    background: rgba(255,255,255,0.94);
+.section-title {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(36px, 5vw, 57px);
+    line-height: 1.15;
+    letter-spacing: -2.5px;
+    font-weight: 600;
+}
+
+.section-description {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #77798A;
+    max-width: 570px;
+    margin-top: 22px;
+}
+
+/* =========================================
+   02. HEADER
+========================================= */
+
+.header {
     position: absolute;
     top: 0;
     left: 0;
+    width: 100%;
     z-index: 10;
+    border-bottom: 1px solid var(--border);
 }
 
 .navbar {
+    min-height: 86px;
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
 .logo {
-    font-size: 26px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
     font-weight: 800;
-    color: var(--navy);
+    color: white;
     letter-spacing: -1.5px;
 }
 
 .logo span {
-    color: var(--primary);
+    color: var(--purple);
 }
 
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 35px;
+    gap: 36px;
 }
 
 .nav-links a {
-    font-size: 13px;
+    color: #D0D1DD;
+    font-size: 12px;
     font-weight: 600;
-    color: var(--text);
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .nav-links a:hover {
-    color: var(--primary);
+    color: var(--purple);
 }
 
-.nav-button {
-    padding: 12px 23px;
-    border-radius: 10px;
-    background: var(--primary);
+.nav-cta {
+    padding: 13px 21px;
+    border: 1px solid rgba(255,255,255,.35);
+    border-radius: 5px;
     color: white !important;
-    transition: 0.3s;
+    transition: .3s;
 }
 
-.nav-button:hover {
-    background: var(--primary-dark);
-    transform: translateY(-3px);
+.nav-cta:hover {
+    background: white;
+    color: var(--navy) !important;
 }
 
-/* =========================
-   HERO SECTION
-========================= */
+/* =========================================
+   03. HERO SECTION
+========================================= */
 
 .hero {
-    min-height: 720px;
-    padding: 155px 0 100px;
-    background:
-        radial-gradient(circle at 85% 25%, #E8E5FF 0, transparent 32%),
-        linear-gradient(135deg, #FBFAFF, #F1EFFF);
-    display: flex;
-    align-items: center;
-    position: relative;
-}
-
-.hero-content {
-    display: grid;
-    grid-template-columns: 1.05fr 0.95fr;
-    align-items: center;
-    gap: 65px;
-}
-
-.hero-label {
-    display: inline-block;
-    padding: 9px 16px;
-    background: #E8E5FF;
-    border-radius: 30px;
-    color: var(--primary);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    font-size: clamp(42px, 5.5vw, 68px);
-    line-height: 1.13;
-    letter-spacing: -3.5px;
-    color: var(--navy);
-    font-weight: 800;
-    margin-bottom: 25px;
-}
-
-.hero h1 span {
-    color: var(--primary);
-}
-
-.hero-description {
-    font-size: 15px;
-    line-height: 1.9;
-    color: var(--muted);
-    max-width: 490px;
-    margin-bottom: 35px;
-}
-
-.hero-buttons {
-    display: flex;
-    gap: 15px;
-    flex-wrap: wrap;
-}
-
-.primary-button {
-    display: inline-block;
-    padding: 16px 28px;
-    background: var(--primary);
+    min-height: 760px;
+    padding: 180px 0 110px;
+    background: var(--navy);
     color: white;
-    font-size: 13px;
-    font-weight: 700;
-    border-radius: 11px;
-    transition: 0.3s;
-    box-shadow: 0 10px 25px rgba(101,88,232,0.2);
-}
-
-.primary-button:hover {
-    background: var(--primary-dark);
-    transform: translateY(-4px);
-    box-shadow: 0 15px 30px rgba(101,88,232,0.3);
-}
-
-.secondary-button {
-    display: inline-block;
-    padding: 16px 28px;
-    border: 1px solid #DDDAF5;
-    color: var(--navy);
-    font-size: 13px;
-    font-weight: 700;
-    border-radius: 11px;
-    transition: 0.3s;
-}
-
-.secondary-button:hover {
-    background: white;
-    transform: translateY(-4px);
-}
-
-/* Hero visual card */
-
-.hero-visual {
     position: relative;
-    display: flex;
-    justify-content: center;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    right: -150px;
+    top: 50px;
+    background: radial-gradient(
+        circle,
+        rgba(126,103,238,.22),
+        transparent 68%
+    );
+    pointer-events: none;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    left: -250px;
+    bottom: -200px;
+    background: radial-gradient(
+        circle,
+        rgba(130,117,226,.12),
+        transparent 70%
+    );
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
     align-items: center;
+    gap: 70px;
+    position: relative;
+    z-index: 2;
 }
 
-.learning-card {
-    width: 100%;
-    max-width: 430px;
-    background: white;
-    padding: 35px;
-    border-radius: 25px;
-    box-shadow: 0 30px 80px rgba(46,39,120,0.12);
-    animation: floating 4s ease-in-out infinite;
-}
-
-@keyframes floating {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
-}
-
-.card-top {
-    display: flex;
-    justify-content: space-between;
+.hero-tag {
+    display: inline-flex;
     align-items: center;
+    gap: 10px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--purple);
     margin-bottom: 30px;
 }
 
-.card-top h3 {
-    font-size: 16px;
-    color: var(--navy);
+.hero-tag::before {
+    content: "";
+    width: 25px;
+    height: 1px;
+    background: var(--purple);
 }
 
-.card-icon {
-    width: 42px;
-    height: 42px;
-    display: grid;
-    place-items: center;
-    border-radius: 13px;
-    background: var(--lavender);
-    font-size: 21px;
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(48px, 6vw, 78px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -4px;
+    max-width: 700px;
 }
 
-.lesson-label {
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--muted);
-    margin-bottom: 10px;
+.hero h1 span {
+    color: var(--purple);
 }
 
-.learning-card h2 {
-    font-size: 25px;
-    color: var(--navy);
-    margin-bottom: 20px;
+.hero-description {
+    max-width: 500px;
+    color: #A9ABBD;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-top: 28px;
 }
 
-.progress-info {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    font-weight: 700;
-    margin-bottom: 10px;
-}
-
-.progress-bar {
-    height: 8px;
-    background: #EFEEFA;
-    border-radius: 20px;
-    overflow: hidden;
-    margin-bottom: 25px;
-}
-
-.progress-fill {
-    width: 75%;
-    height: 100%;
-    background: linear-gradient(90deg, #6558E8, #A99FFF);
-    border-radius: 20px;
-}
-
-.lesson-item {
+.hero-actions {
     display: flex;
     align-items: center;
-    gap: 13px;
-    padding: 14px 0;
-    border-bottom: 1px solid #F0EFF7;
+    gap: 30px;
+    margin-top: 38px;
+    flex-wrap: wrap;
 }
 
-.lesson-item:last-child {
-    border: none;
+.button-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    background: var(--purple);
+    color: var(--navy);
+    padding: 17px 24px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 800;
+    transition: .3s;
 }
 
-.lesson-emoji {
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
+.button-primary:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+.text-link {
+    font-size: 12px;
+    color: white;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.text-link:hover {
+    color: var(--purple);
+}
+
+/* Hero abstract graphic */
+
+.hero-visual {
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.visual-orbit {
+    width: 380px;
+    height: 380px;
+    border: 1px solid rgba(169,154,255,.25);
+    border-radius: 50%;
+    position: absolute;
+}
+
+.visual-orbit::before {
+    content: "";
+    position: absolute;
+    inset: 35px;
+    border: 1px solid rgba(169,154,255,.2);
+    border-radius: 50%;
+}
+
+.visual-orbit::after {
+    content: "";
+    position: absolute;
+    inset: 75px;
+    border: 1px solid rgba(169,154,255,.16);
+    border-radius: 50%;
+}
+
+.visual-core {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(145deg,#B7A9FF,#7867E9);
+    box-shadow: 0 0 90px rgba(140,116,255,.3);
+    z-index: 2;
+    text-align: center;
+}
+
+.visual-core strong {
+    font-family: 'Manrope',sans-serif;
+    font-size: 40px;
+    color: white;
+    letter-spacing: -2px;
+}
+
+.visual-core small {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #F0EDFF;
+}
+
+.orbit-node {
+    width: 65px;
+    height: 65px;
+    position: absolute;
+    z-index: 3;
     display: grid;
     place-items: center;
-    background: #F1F0FF;
-    font-size: 18px;
-}
-
-.lesson-item strong {
-    display: block;
-    font-size: 12px;
-    color: var(--navy);
-}
-
-.lesson-item small {
-    font-size: 10px;
-    color: var(--muted);
-}
-
-/* =========================
-   STATISTICS
-========================= */
-
-.stats {
-    padding: 50px 0;
-    background: var(--navy);
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 17px;
+    background: #202441;
     color: white;
+    font-size: 23px;
+    box-shadow: 0 15px 40px rgba(0,0,0,.2);
 }
 
-.stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    text-align: center;
+.node-one {
+    top: 25px;
+    left: 45%;
+}
+
+.node-two {
+    right: 0;
+    top: 43%;
+}
+
+.node-three {
+    bottom: 15px;
+    left: 42%;
+}
+
+.node-four {
+    left: 0;
+    top: 43%;
+}
+
+.visual-caption {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #85879C;
+}
+
+/* =========================================
+   04. TRUST / STATISTICS
+========================================= */
+
+.trust {
+    padding: 36px 0;
+    background: #1A1E35;
+    border-top: 1px solid var(--border);
+}
+
+.trust-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     gap: 30px;
 }
 
-.stat h2 {
-    font-size: 35px;
-    margin-bottom: 8px;
+.trust-title {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #85889F;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
 
-.stat p {
-    color: #B7B8D1;
+.trust-items {
+    display: flex;
+    gap: 50px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.trust-items span {
+    font-size: 13px;
+    font-weight: 700;
+    color: #C7C8D5;
+}
+
+/* =========================================
+   05. STATISTICS
+========================================= */
+
+.statistics {
+    padding: 85px 0;
+    background: var(--cream);
+}
+
+.statistics-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+}
+
+.stat-item {
+    padding: 10px 30px;
+    border-right: 1px solid #E3E1DC;
+}
+
+.stat-item:first-child {
+    padding-left: 0;
+}
+
+.stat-item:last-child {
+    border: none;
+}
+
+.stat-number {
+    font-family: 'Manrope',sans-serif;
+    font-size: 43px;
+    font-weight: 700;
+    letter-spacing: -2px;
+    color: var(--dark-text);
+}
+
+.stat-item p {
     font-size: 12px;
+    color: #81818C;
+    margin-top: 8px;
 }
 
-/* =========================
-   ABOUT SECTION
-========================= */
+/* =========================================
+   06. PHILOSOPHY / ABOUT
+========================================= */
 
 .about {
-    padding: 110px 0;
+    padding: 125px 0;
+    background: white;
 }
 
-.section-heading {
-    text-align: center;
-    max-width: 650px;
-    margin: 0 auto 60px;
-}
-
-.section-tag {
-    color: var(--primary);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    margin-bottom: 16px;
-    display: block;
-}
-
-.section-heading h2 {
-    font-size: clamp(30px, 4vw, 43px);
-    line-height: 1.25;
-    letter-spacing: -1.8px;
-    color: var(--navy);
-    margin-bottom: 17px;
-}
-
-.section-heading p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.9;
-}
-
-.about-content {
+.about-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 65px;
+    grid-template-columns: .9fr 1.1fr;
     align-items: center;
+    gap: 100px;
 }
 
 .about-visual {
-    min-height: 380px;
-    background: linear-gradient(135deg, #E8E5FF, #F7F5FF);
-    border-radius: 25px;
-    display: grid;
-    place-items: center;
+    min-height: 440px;
+    background: var(--navy);
     position: relative;
     overflow: hidden;
+    padding: 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
 .about-visual::before {
     content: "";
-    width: 250px;
-    height: 250px;
-    border-radius: 50%;
-    background: #D5CFFF;
     position: absolute;
+    width: 350px;
+    height: 350px;
+    background: radial-gradient(circle,#7B6DE0,transparent 70%);
+    right: -120px;
+    top: 20px;
 }
 
-.about-visual-content {
+.about-top {
+    color: #A99AFF;
+    font-size: 10px;
+    letter-spacing: 2px;
+    position: relative;
+}
+
+.about-center {
     position: relative;
     z-index: 1;
-    text-align: center;
 }
 
-.about-visual-content .big-emoji {
-    font-size: 100px;
-    display: block;
-    margin-bottom: 15px;
-}
-
-.about-visual-content h3 {
-    font-size: 20px;
-    color: var(--navy);
-}
-
-.about-text h2 {
-    font-size: 34px;
-    line-height: 1.3;
-    color: var(--navy);
-    margin-bottom: 20px;
-}
-
-.about-text p {
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 2;
-    margin-bottom: 20px;
-}
-
-.about-check {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    margin-bottom: 15px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--navy);
-}
-
-.check-icon {
-    color: var(--primary);
-    font-size: 18px;
-}
-
-/* =========================
-   FEATURES SECTION
-========================= */
-
-.features {
-    padding: 110px 0;
-    background: var(--background);
-}
-
-.features-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-}
-
-.feature-card {
-    background: white;
-    padding: 30px 23px;
-    border-radius: 18px;
-    border: 1px solid #F0EFF9;
-    transition: 0.35s ease;
-}
-
-.feature-card:hover {
-    transform: translateY(-9px);
-    box-shadow: 0 20px 45px rgba(48,41,112,0.09);
-    border-color: #D9D4FF;
-}
-
-.feature-icon {
-    width: 52px;
-    height: 52px;
-    display: grid;
-    place-items: center;
-    border-radius: 15px;
-    background: var(--lavender);
-    font-size: 23px;
-    margin-bottom: 23px;
-}
-
-.feature-card h3 {
-    font-size: 16px;
-    color: var(--navy);
-    margin-bottom: 13px;
-}
-
-.feature-card p {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.9;
-}
-
-/* =========================
-   CALL TO ACTION
-========================= */
-
-.cta {
-    padding: 95px 0;
-}
-
-.cta-box {
-    background: linear-gradient(120deg, #6558E8, #8C7DF3);
-    border-radius: 25px;
-    padding: 65px 30px;
-    text-align: center;
+.about-center h3 {
     color: white;
+    font-family: 'Manrope',sans-serif;
+    font-size: 42px;
+    line-height: 1.2;
+    letter-spacing: -2px;
+    max-width: 300px;
+}
+
+.about-center h3 span {
+    color: var(--purple);
+}
+
+.about-bottom {
+    display: flex;
+    justify-content: space-between;
+    color: #A4A6B7;
+    font-size: 10px;
+    letter-spacing: 1px;
     position: relative;
-    overflow: hidden;
 }
 
-.cta-box h2 {
-    font-size: clamp(30px, 4vw, 42px);
+.about-copy h2 {
+    margin-bottom: 25px;
+}
+
+.about-copy > p {
+    font-size: 14px;
+    color: #77798A;
+    line-height: 2;
     margin-bottom: 18px;
-    letter-spacing: -1.5px;
 }
 
-.cta-box p {
-    font-size: 13px;
-    color: #E7E3FF;
-    margin-bottom: 30px;
-    line-height: 1.8;
+.about-points {
+    margin-top: 35px;
+    border-top: 1px solid #EAE9E4;
 }
 
-.cta-button {
-    display: inline-block;
-    background: white;
-    color: var(--primary);
-    padding: 15px 30px;
-    border-radius: 10px;
-    font-size: 13px;
-    font-weight: 800;
-    transition: 0.3s;
-}
-
-.cta-button:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(0,0,0,0.2);
-}
-
-/* =========================
-   CONTACT SECTION
-========================= */
-
-.contact {
-    padding: 100px 0;
-    background: var(--background);
-}
-
-.contact-content {
-    display: grid;
-    grid-template-columns: 0.9fr 1.1fr;
-    gap: 70px;
+.about-point {
+    display: flex;
     align-items: center;
+    gap: 20px;
+    padding: 19px 0;
+    border-bottom: 1px solid #EAE9E4;
 }
 
-.contact-info h2 {
-    font-size: 38px;
-    color: var(--navy);
-    margin-bottom: 20px;
-}
-
-.contact-info p {
-    color: var(--muted);
-    font-size: 13px;
-    line-height: 1.9;
-    margin-bottom: 30px;
-}
-
-.contact-detail {
-    margin-bottom: 18px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--navy);
-}
-
-.contact-form {
-    background: white;
-    padding: 35px;
-    border-radius: 20px;
-    box-shadow: 0 15px 50px rgba(40,35,100,0.05);
-}
-
-.contact-form label {
-    display: block;
+.point-number {
+    color: var(--purple-dark);
     font-size: 11px;
-    font-weight: 700;
-    margin-bottom: 9px;
-    color: var(--navy);
+    font-weight: 800;
 }
 
-.contact-form input,
-.contact-form textarea {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #E8E7F1;
-    border-radius: 9px;
-    margin-bottom: 20px;
-    font-family: inherit;
-    font-size: 12px;
-    outline: none;
-    transition: 0.3s;
+.about-point strong {
+    font-size: 13px;
 }
 
-.contact-form input:focus,
-.contact-form textarea:focus {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(101,88,232,0.08);
-}
+/* =========================================
+   07. CAPABILITIES
+========================================= */
 
-.contact-form textarea {
-    resize: vertical;
-    min-height: 110px;
-}
-
-.contact-form button {
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-    width: 100%;
-}
-
-/* =========================
-   FOOTER
-========================= */
-
-footer {
-    padding: 35px 0;
+.capabilities {
+    padding: 120px 0;
     background: var(--navy);
     color: white;
 }
 
-.footer-content {
+.capabilities-header {
     display: flex;
+    align-items: flex-end;
     justify-content: space-between;
-    align-items: center;
-    gap: 20px;
+    gap: 30px;
+    margin-bottom: 65px;
 }
 
-.footer-logo {
-    font-size: 23px;
-    font-weight: 800;
+.capabilities .section-title {
+    max-width: 650px;
 }
 
-.footer-logo span {
-    color: #A99FFF;
+.capabilities .section-description {
+    color: #A5A7BA;
+    max-width: 360px;
+    margin-bottom: 5px;
 }
 
-.footer-content p {
+.capability-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.capability-card {
+    padding: 42px 35px 45px 0;
+    border-right: 1px solid var(--border);
+    transition: .3s;
+}
+
+.capability-card:not(:first-child) {
+    padding-left: 35px;
+}
+
+.capability-card:last-child {
+    border-right: none;
+}
+
+.capability-card:hover .capability-icon {
+    background: var(--purple);
+    color: var(--navy);
+    transform: translateY(-5px);
+}
+
+.capability-icon {
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    background: #222641;
+    color: var(--purple);
+    border-radius: 12px;
+    font-size: 24px;
+    margin-bottom: 30px;
+    transition: .3s;
+}
+
+.capability-card h3 {
+    font-family: 'Manrope',sans-serif;
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.capability-card p {
+    color: #A4A6B7;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 30px;
+}
+
+.capability-card a {
     font-size: 11px;
-    color: #AEB0C8;
+    font-weight: 700;
+    color: var(--purple);
 }
 
-.footer-links {
-    display: flex;
-    gap: 20px;
-}
-
-.footer-links a {
-    font-size: 11px;
-    color: #D5D5E4;
-    transition: 0.3s;
-}
-
-.footer-links a:hover {
+.capability-card a:hover {
     color: white;
 }
 
-/* =========================
-   MOBILE RESPONSIVENESS
-========================= */
+/* =========================================
+   08. LEARNING PATHS
+========================================= */
 
-@media (max-width: 900px) {
+.paths {
+    padding: 125px 0;
+    background: var(--cream);
+}
 
-    .hero-content {
-        grid-template-columns: 1fr;
-        gap: 55px;
+.paths-header {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.paths-header .section-description {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.paths-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+}
+
+.path-card {
+    background: white;
+    padding: 32px;
+    border: 1px solid #E9E7E2;
+    min-height: 310px;
+    transition: .35s;
+    position: relative;
+    overflow: hidden;
+}
+
+.path-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px rgba(30,30,50,.08);
+    border-color: #C6BBFF;
+}
+
+.path-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 60px;
+}
+
+.path-number {
+    font-size: 11px;
+    font-weight: 700;
+    color: #888A98;
+}
+
+.path-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #EFEDFF;
+    border-radius: 12px;
+    font-size: 22px;
+}
+
+.path-card h3 {
+    font-family: 'Manrope',sans-serif;
+    font-size: 22px;
+    margin-bottom: 13px;
+}
+
+.path-card p {
+    color: #81818C;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 300px;
+}
+
+.path-link {
+    display: inline-block;
+    margin-top: 24px;
+    font-size: 11px;
+    color: var(--purple-dark);
+    font-weight: 800;
+}
+
+/* =========================================
+   09. WHO WE HELP
+========================================= */
+
+.audience {
+    padding: 115px 0;
+    background: white;
+}
+
+.audience-layout {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 90px;
+}
+
+.audience-list {
+    border-top: 1px solid #E8E7E3;
+}
+
+.audience-item {
+    padding: 25px 0;
+    border-bottom: 1px solid #E8E7E3;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: .3s;
+}
+
+.audience-item:hover {
+    padding-left: 12px;
+}
+
+.audience-item strong {
+    font-size: 15px;
+}
+
+.audience-item span {
+    font-size: 19px;
+    color: var(--purple-dark);
+}
+
+/* =========================================
+   10. FINAL CTA
+========================================= */
+
+.final-cta {
+    padding: 100px 0;
+    background: var(--navy);
+    color: white;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.final-cta::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    left: 50%;
+    top: -350px;
+    transform: translateX(-50%);
+    background: radial-gradient(circle,rgba(151,132,255,.3),transparent 70%);
+}
+
+.final-cta .container {
+    position: relative;
+}
+
+.final-cta h2 {
+    font-family: 'Manrope',sans-serif;
+    font-size: clamp(35px,5vw,57px);
+    line-height: 1.2;
+    letter-spacing: -2px;
+    max-width: 800px;
+    margin: auto;
+}
+
+.final-cta h2 span {
+    color: var(--purple);
+}
+
+.final-cta p {
+    color: #A4A6B7;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 23px auto 32px;
+    max-width: 500px;
+}
+
+/* =========================================
+   11. FOOTER
+========================================= */
+
+.footer {
+    background: #0B0E1D;
+    color: white;
+    padding: 65px 0 25px;
+}
+
+.footer-main {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 50px;
+    padding-bottom: 55px;
+}
+
+.footer-brand p {
+    color: #898B9D;
+    font-size: 12px;
+    line-height: 1.9;
+    margin-top: 18px;
+    max-width: 270px;
+}
+
+.footer-column h4 {
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.footer-column a {
+    display: block;
+    color: #898B9D;
+    font-size: 11px;
+    margin-bottom: 15px;
+    transition: .3s;
+}
+
+.footer-column a:hover {
+    color: var(--purple);
+}
+
+.footer-bottom {
+    padding-top: 25px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    color: #77798A;
+    font-size: 10px;
+}
+
+/* =========================================
+   12. HOVER / ANIMATIONS
+========================================= */
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
     }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
 
-    .hero {
-        padding-top: 140px;
+.hero-text {
+    animation: fade-up .8s ease both;
+}
+
+.hero-visual {
+    animation: fade-up 1s ease both;
+}
+
+/* =========================================
+   13. RESPONSIVE DESIGN
+========================================= */
+
+@media(max-width: 950px) {
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 45px;
     }
 
     .hero-text {
@@ -715,31 +923,52 @@ footer {
         margin-right: auto;
     }
 
-    .hero-buttons {
+    .hero-actions {
         justify-content: center;
     }
 
-    .features-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .hero-visual {
+        min-height: 400px;
     }
 
-    .about-content {
-        gap: 35px;
+    .trust-content {
+        flex-direction: column;
     }
 
-    .contact-content {
-        gap: 35px;
+    .trust-items {
+        justify-content: center;
+        gap: 25px;
+    }
+
+    .about-grid {
+        gap: 45px;
+    }
+
+    .capabilities-header {
+        display: block;
+    }
+
+    .capabilities-header .section-description {
+        margin-top: 20px;
+    }
+
+    .audience-layout {
+        gap: 40px;
+    }
+
+    .footer-main {
+        grid-template-columns: repeat(2,1fr);
     }
 }
 
-@media (max-width: 600px) {
+@media(max-width: 650px) {
 
     .container {
-        width: 88%;
+        width: 90%;
     }
 
-    header {
-        padding: 18px 0;
+    .navbar {
+        min-height: 75px;
     }
 
     .logo {
@@ -747,7 +976,7 @@ footer {
     }
 
     .nav-links {
-        gap: 12px;
+        gap: 13px;
     }
 
     .nav-links a {
@@ -759,84 +988,162 @@ footer {
         display: none;
     }
 
-    .nav-button {
-        padding: 10px 13px;
+    .nav-cta {
+        padding: 10px 12px;
     }
 
     .hero {
+        padding: 145px 0 65px;
         min-height: auto;
-        padding: 125px 0 75px;
     }
 
     .hero h1 {
-        font-size: 43px;
-        letter-spacing: -2px;
+        font-size: 49px;
+        letter-spacing: -2.8px;
     }
 
     .hero-description {
         font-size: 13px;
     }
 
-    .learning-card {
-        padding: 25px;
+    .hero-visual {
+        min-height: 330px;
+        transform: scale(.85);
+        margin: -15px 0;
     }
 
-    .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 35px;
+    .visual-orbit {
+        width: 320px;
+        height: 320px;
+    }
+
+    .visual-core {
+        width: 140px;
+        height: 140px;
+    }
+
+    .visual-core strong {
+        font-size: 32px;
+    }
+
+    .orbit-node {
+        width: 53px;
+        height: 53px;
+    }
+
+    .visual-caption {
+        display: none;
+    }
+
+    .trust {
+        padding: 30px 0;
+    }
+
+    .trust-items {
+        gap: 15px 25px;
+    }
+
+    .trust-items span {
+        font-size: 11px;
+    }
+
+    .statistics {
+        padding: 55px 0;
+    }
+
+    .statistics-grid {
+        grid-template-columns: repeat(2,1fr);
+        gap: 35px 0;
+    }
+
+    .stat-item {
+        padding: 0 15px;
+    }
+
+    .stat-item:nth-child(2) {
+        border: none;
+    }
+
+    .stat-number {
+        font-size: 35px;
     }
 
     .about,
-    .features,
-    .contact {
-        padding: 75px 0;
+    .capabilities,
+    .paths,
+    .audience {
+        padding: 80px 0;
     }
 
-    .about-content,
-    .contact-content {
+    .about-grid,
+    .audience-layout {
         grid-template-columns: 1fr;
+        gap: 40px;
     }
 
     .about-visual {
-        min-height: 280px;
+        min-height: 340px;
     }
 
-    .features-grid {
+    .about-center h3 {
+        font-size: 36px;
+    }
+
+    .section-title {
+        font-size: 37px;
+        letter-spacing: -1.8px;
+    }
+
+    .capability-grid {
         grid-template-columns: 1fr;
     }
 
-    .section-heading {
+    .capability-card,
+    .capability-card:not(:first-child) {
+        padding: 30px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .capability-card:last-child {
+        border-bottom: none;
+    }
+
+    .paths-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .path-card {
+        min-height: 260px;
+    }
+
+    .path-top {
         margin-bottom: 40px;
     }
 
-    .section-heading h2 {
-        font-size: 31px;
+    .final-cta {
+        padding: 75px 0;
     }
 
-    .about-text h2,
-    .contact-info h2 {
-        font-size: 29px;
+    .footer-main {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 20px;
     }
 
-    .cta {
-        padding: 65px 0;
-    }
-
-    .cta-box {
-        padding: 50px 22px;
-    }
-
-    .contact-form {
-        padding: 25px;
-    }
-
-    .footer-content {
+    .footer-bottom {
         flex-direction: column;
         text-align: center;
     }
 
-    .footer-links {
-        justify-content: center;
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
     }
 }
 
@@ -845,57 +1152,61 @@ footer {
 
 <body>
 
-<!-- =========================
-     HEADER / NAVIGATION
-========================= -->
+<!-- =====================================
+     HEADER
+===================================== -->
 
-<header>
+<header class="header">
     <div class="container navbar">
 
-        <a href="#" class="logo">English<span>Up.</span></a>
+        <a href="#" class="logo">
+            English<span>Up.</span>
+        </a>
 
         <nav class="nav-links">
             <a href="#about">About</a>
-            <a href="#features">Features</a>
-            <a href="#contact">Contact</a>
-            <a href="#start" class="nav-button">Get Started →</a>
+            <a href="#capabilities">Learning</a>
+            <a href="#paths">Programs</a>
+            <a href="#contact" class="nav-cta">Get started ↗</a>
         </nav>
 
     </div>
 </header>
 
 
-<!-- =========================
-     HERO SECTION
-========================= -->
+<!-- =====================================
+     HERO
+===================================== -->
 
-<section class="hero" id="start">
+<section class="hero">
 
-    <div class="container hero-content">
+    <div class="container hero-grid">
 
         <div class="hero-text">
 
-            <span class="hero-label">✦ YOUR ENGLISH JOURNEY STARTS HERE</span>
+            <div class="hero-tag">
+                THE FUTURE SPEAKS ENGLISH
+            </div>
 
             <h1>
-                Speak English.<br>
-                <span>Dream Bigger.</span>
+                English opens doors.
+                <span>We help you walk through.</span>
             </h1>
 
             <p class="hero-description">
-                Learn English in a smarter, simpler and more enjoyable way.
-                Build confidence, improve your skills and unlock new opportunities
-                with EnglishUp.
+                Go beyond vocabulary and grammar.
+                Build real communication skills, find your voice
+                and create opportunities with EnglishUp.
             </p>
 
-            <div class="hero-buttons">
+            <div class="hero-actions">
 
-                <a href="#contact" class="primary-button">
-                    Start Learning →
+                <a href="#contact" class="button-primary">
+                    Start your journey <span>↗</span>
                 </a>
 
-                <a href="#about" class="secondary-button">
-                    Discover More
+                <a href="#about" class="text-link">
+                    Discover EnglishUp →
                 </a>
 
             </div>
@@ -903,54 +1214,24 @@ footer {
         </div>
 
 
-        <!-- Learning Dashboard Illustration -->
+        <!-- Abstract learning network visual -->
 
         <div class="hero-visual">
 
-            <div class="learning-card">
+            <div class="visual-orbit"></div>
 
-                <div class="card-top">
-                    <h3>Your Learning Space</h3>
-                    <div class="card-icon">📚</div>
-                </div>
+            <div class="visual-core">
+                <strong>EN</strong>
+                <small>YOUR WORLD</small>
+            </div>
 
-                <p class="lesson-label">YOUR PROGRESS</p>
+            <div class="orbit-node node-one">Aa</div>
+            <div class="orbit-node node-two">✦</div>
+            <div class="orbit-node node-three">文</div>
+            <div class="orbit-node node-four">✎</div>
 
-                <h2>Keep Growing! ✨</h2>
-
-                <div class="progress-info">
-                    <span>Weekly progress</span>
-                    <span>75%</span>
-                </div>
-
-                <div class="progress-bar">
-                    <div class="progress-fill"></div>
-                </div>
-
-                <div class="lesson-item">
-                    <div class="lesson-emoji">🗣️</div>
-                    <div>
-                        <strong>Speaking Practice</strong>
-                        <small>Build your confidence</small>
-                    </div>
-                </div>
-
-                <div class="lesson-item">
-                    <div class="lesson-emoji">✍️</div>
-                    <div>
-                        <strong>Grammar & Writing</strong>
-                        <small>Improve every day</small>
-                    </div>
-                </div>
-
-                <div class="lesson-item">
-                    <div class="lesson-emoji">🎧</div>
-                    <div>
-                        <strong>Listening Skills</strong>
-                        <small>Understand more naturally</small>
-                    </div>
-                </div>
-
+            <div class="visual-caption">
+                LEARN · CONNECT · GROW
             </div>
 
         </div>
@@ -960,27 +1241,23 @@ footer {
 </section>
 
 
-<!-- =========================
-     STATISTICS SECTION
-========================= -->
+<!-- =====================================
+     TRUST BAR
+===================================== -->
 
-<section class="stats">
+<section class="trust">
 
-    <div class="container stats-grid">
+    <div class="container trust-content">
 
-        <div class="stat">
-            <h2>24/7</h2>
-            <p>Learn at your own pace</p>
+        <div class="trust-title">
+            BUILT AROUND YOUR GROWTH
         </div>
 
-        <div class="stat">
-            <h2>100%</h2>
-            <p>Focus on your progress</p>
-        </div>
-
-        <div class="stat">
-            <h2>∞</h2>
-            <p>Possibilities with English</p>
+        <div class="trust-items">
+            <span>Communication</span>
+            <span>Confidence</span>
+            <span>Consistency</span>
+            <span>Opportunity</span>
         </div>
 
     </div>
@@ -988,69 +1265,104 @@ footer {
 </section>
 
 
-<!-- =========================
-     ABOUT SECTION
-========================= -->
+<!-- =====================================
+     STATISTICS
+===================================== -->
+
+<section class="statistics">
+
+    <div class="container statistics-grid">
+
+        <div class="stat-item">
+            <div class="stat-number">01</div>
+            <p>One language, new possibilities</p>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-number">04</div>
+            <p>Essential language skills</p>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-number">∞</div>
+            <p>Ways to express yourself</p>
+        </div>
+
+        <div class="stat-item">
+            <div class="stat-number">24/7</div>
+            <p>Your learning journey</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     ABOUT / PHILOSOPHY
+===================================== -->
 
 <section class="about" id="about">
 
-    <div class="container">
+    <div class="container about-grid">
 
-        <div class="section-heading">
+        <div class="about-visual">
 
-            <span class="section-tag">ABOUT ENGLISHUP</span>
+            <div class="about-top">
+                THE ENGLISHUP PHILOSOPHY
+            </div>
 
-            <h2>English learning, made simple.</h2>
+            <div class="about-center">
+                <h3>
+                    Learn with purpose.
+                    <span>Speak with confidence.</span>
+                </h3>
+            </div>
 
-            <p>
-                We believe that learning English should feel exciting,
-                practical and achievable for everyone.
-            </p>
+            <div class="about-bottom">
+                <span>KNOWLEDGE</span>
+                <span>01 / 03</span>
+            </div>
 
         </div>
 
 
-        <div class="about-content">
+        <div class="about-copy">
 
-            <div class="about-visual">
+            <span class="section-label">
+                WHO WE ARE
+            </span>
 
-                <div class="about-visual-content">
-                    <span class="big-emoji">🌍</span>
-                    <h3>Your world. Your words. Your future.</h3>
+            <h2 class="section-title">
+                Language is more than words.
+            </h2>
+
+            <p>
+                At EnglishUp, we believe English is a tool for connection,
+                personal growth and opportunity.
+            </p>
+
+            <p>
+                Our approach focuses on practical communication.
+                We make learning easier to understand, more enjoyable
+                to practice and more meaningful in everyday life.
+            </p>
+
+            <div class="about-points">
+
+                <div class="about-point">
+                    <span class="point-number">01</span>
+                    <strong>Practical learning, not memorization</strong>
                 </div>
 
-            </div>
-
-
-            <div class="about-text">
-
-                <h2>More than just learning words.</h2>
-
-                <p>
-                    EnglishUp is designed to help you develop real-world
-                    English skills. Whether you're preparing for your career,
-                    traveling abroad or simply learning something new,
-                    we're here to support your journey.
-                </p>
-
-                <p>
-                    Learn step by step, practice consistently and celebrate
-                    every little achievement along the way.
-                </p>
-
-                <div class="about-check">
-                    <span class="check-icon">✓</span>
-                    Learn at your own pace
+                <div class="about-point">
+                    <span class="point-number">02</span>
+                    <strong>Confidence through consistent practice</strong>
                 </div>
 
-                <div class="about-check">
-                    <span class="check-icon">✓</span>
-                    Focus on practical communication
-                </div>
-
-                <div class="about-check">
-                    <span class="check-icon">✓</span>
-                    Build confidence every day
+                <div class="about-point">
+                    <span class="point-number">03</span>
+                    <strong>Progress at your own pace</strong>
                 </div>
 
             </div>
@@ -1062,112 +1374,84 @@ footer {
 </section>
 
 
-<!-- =========================
-     FEATURES SECTION
-========================= -->
+<!-- =====================================
+     THREE LEARNING CAPABILITIES
+===================================== -->
 
-<section class="features" id="features">
-
-    <div class="container">
-
-        <div class="section-heading">
-
-            <span class="section-tag">WHY ENGLISHUP?</span>
-
-            <h2>Everything you need to grow.</h2>
-
-            <p>
-                A simple and effective approach to developing
-                your English skills and reaching your goals.
-            </p>
-
-        </div>
-
-
-        <div class="features-grid">
-
-            <div class="feature-card">
-
-                <div class="feature-icon">🗣️</div>
-
-                <h3>Speaking</h3>
-
-                <p>
-                    Practice everyday conversations and express
-                    yourself with confidence.
-                </p>
-
-            </div>
-
-
-            <div class="feature-card">
-
-                <div class="feature-icon">📖</div>
-
-                <h3>Grammar</h3>
-
-                <p>
-                    Understand English grammar through clear
-                    explanations and practical examples.
-                </p>
-
-            </div>
-
-
-            <div class="feature-card">
-
-                <div class="feature-icon">🎧</div>
-
-                <h3>Listening</h3>
-
-                <p>
-                    Improve your listening comprehension and
-                    understand natural English.
-                </p>
-
-            </div>
-
-
-            <div class="feature-card">
-
-                <div class="feature-icon">✍️</div>
-
-                <h3>Writing</h3>
-
-                <p>
-                    Develop your writing skills and communicate
-                    your ideas more effectively.
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- =========================
-     CALL TO ACTION SECTION
-========================= -->
-
-<section class="cta">
+<section class="capabilities" id="capabilities">
 
     <div class="container">
 
-        <div class="cta-box">
+        <div class="capabilities-header">
 
-            <h2>Your next chapter starts with English.</h2>
+            <div>
+                <span class="section-label">
+                    WHAT WE FOCUS ON
+                </span>
 
-            <p>
-                Take the first step today. Make learning a habit
-                and turn your goals into achievements.
+                <h2 class="section-title">
+                    Three pillars.<br>
+                    One stronger you.
+                </h2>
+            </div>
+
+            <p class="section-description">
+                Develop the essential skills to understand,
+                communicate and express yourself naturally in English.
             </p>
 
-            <a href="#contact" class="cta-button">
-                Start Your Journey →
-            </a>
+        </div>
+
+
+        <div class="capability-grid">
+
+            <div class="capability-card">
+
+                <div class="capability-icon">↗</div>
+
+                <h3>Speak</h3>
+
+                <p>
+                    Move from knowing English to actually using it.
+                    Practice conversations, pronunciation and
+                    everyday communication.
+                </p>
+
+                <a href="#paths">EXPLORE SPEAKING →</a>
+
+            </div>
+
+
+            <div class="capability-card">
+
+                <div class="capability-icon">✧</div>
+
+                <h3>Understand</h3>
+
+                <p>
+                    Strengthen your grammar, vocabulary and listening.
+                    Understand the language and how it works in context.
+                </p>
+
+                <a href="#paths">EXPLORE LEARNING →</a>
+
+            </div>
+
+
+            <div class="capability-card">
+
+                <div class="capability-icon">⌁</div>
+
+                <h3>Express</h3>
+
+                <p>
+                    Write with clarity and share your thoughts.
+                    Build the confidence to communicate in different situations.
+                </p>
+
+                <a href="#paths">EXPLORE WRITING →</a>
+
+            </div>
 
         </div>
 
@@ -1176,83 +1460,318 @@ footer {
 </section>
 
 
-<!-- =========================
-     CONTACT SECTION
-========================= -->
+<!-- =====================================
+     LEARNING PATHS
+===================================== -->
 
-<section class="contact" id="contact">
+<section class="paths" id="paths">
 
-    <div class="container contact-content">
+    <div class="container">
 
-        <div class="contact-info">
+        <div class="paths-header">
 
-            <span class="section-tag">GET IN TOUCH</span>
+            <span class="section-label">
+                YOUR LEARNING PATH
+            </span>
 
-            <h2>Let's start a conversation.</h2>
+            <h2 class="section-title">
+                Every skill has a direction.
+            </h2>
 
-            <p>
-                Have questions about EnglishUp? We'd love to hear from you.
-                Send us a message and let's make your English journey happen.
+            <p class="section-description">
+                Explore the key areas of English and create
+                a learning experience that moves you forward.
             </p>
-
-            <div class="contact-detail">
-                ✉️ hello@englishup.com
-            </div>
-
-            <div class="contact-detail">
-                🌍 Learn English from anywhere
-            </div>
 
         </div>
 
 
-        <!-- Contact Form -->
+        <div class="paths-grid">
 
-        <form class="contact-form" action="mailto:hello@englishup.com"
-              method="post" enctype="text/plain">
+            <div class="path-card">
 
-            <label for="name">Your Name</label>
-            <input type="text" id="name" name="Name"
-                   placeholder="Enter your name" required>
+                <div class="path-top">
+                    <span class="path-number">01 / SPEAKING</span>
+                    <div class="path-icon">🗣</div>
+                </div>
 
-            <label for="email">Email Address</label>
-            <input type="email" id="email" name="Email"
-                   placeholder="Enter your email" required>
+                <h3>Find your voice.</h3>
 
-            <label for="message">Your Message</label>
-            <textarea id="message" name="Message"
-                      placeholder="Tell us how we can help..."
-                      required></textarea>
+                <p>
+                    Speak more naturally, improve pronunciation
+                    and become comfortable in conversations.
+                </p>
 
-            <button type="submit" class="primary-button">
-                Send Message →
-            </button>
+                <a href="#contact" class="path-link">
+                    DISCOVER MORE ↗
+                </a>
 
-        </form>
+            </div>
+
+
+            <div class="path-card">
+
+                <div class="path-top">
+                    <span class="path-number">02 / GRAMMAR</span>
+                    <div class="path-icon">✧</div>
+                </div>
+
+                <h3>Build your foundation.</h3>
+
+                <p>
+                    Understand grammar rules and learn how
+                    to use them in real-life communication.
+                </p>
+
+                <a href="#contact" class="path-link">
+                    DISCOVER MORE ↗
+                </a>
+
+            </div>
+
+
+            <div class="path-card">
+
+                <div class="path-top">
+                    <span class="path-number">03 / LISTENING</span>
+                    <div class="path-icon">◖</div>
+                </div>
+
+                <h3>Listen beyond words.</h3>
+
+                <p>
+                    Improve comprehension and understand
+                    different voices, expressions and accents.
+                </p>
+
+                <a href="#contact" class="path-link">
+                    DISCOVER MORE ↗
+                </a>
+
+            </div>
+
+
+            <div class="path-card">
+
+                <div class="path-top">
+                    <span class="path-number">04 / WRITING</span>
+                    <div class="path-icon">✎</div>
+                </div>
+
+                <h3>Write with clarity.</h3>
+
+                <p>
+                    Improve your vocabulary, sentence structure
+                    and ability to express ideas in writing.
+                </p>
+
+                <a href="#contact" class="path-link">
+                    DISCOVER MORE ↗
+                </a>
+
+            </div>
+
+
+            <div class="path-card">
+
+                <div class="path-top">
+                    <span class="path-number">05 / VOCABULARY</span>
+                    <div class="path-icon">Aa</div>
+                </div>
+
+                <h3>Discover new words.</h3>
+
+                <p>
+                    Expand your vocabulary and learn
+                    expressions you can use every day.
+                </p>
+
+                <a href="#contact" class="path-link">
+                    DISCOVER MORE ↗
+                </a>
+
+            </div>
+
+
+            <div class="path-card">
+
+                <div class="path-top">
+                    <span class="path-number">06 / CONFIDENCE</span>
+                    <div class="path-icon">✦</div>
+                </div>
+
+                <h3>Make progress visible.</h3>
+
+                <p>
+                    Stay consistent, recognize your improvements
+                    and feel more confident with every step.
+                </p>
+
+                <a href="#contact" class="path-link">
+                    DISCOVER MORE ↗
+                </a>
+
+            </div>
+
+        </div>
 
     </div>
 
 </section>
 
 
-<!-- =========================
-     FOOTER
-========================= -->
+<!-- =====================================
+     WHO WE HELP
+===================================== -->
 
-<footer>
+<section class="audience">
 
-    <div class="container footer-content">
+    <div class="container audience-layout">
 
-        <a href="#" class="footer-logo">
-            English<span>Up.</span>
+        <div>
+
+            <span class="section-label">
+                WHO IT'S FOR
+            </span>
+
+            <h2 class="section-title">
+                English for every next step.
+            </h2>
+
+            <p class="section-description">
+                Whatever your goal, English can help you
+                move closer to the opportunities you want.
+            </p>
+
+        </div>
+
+
+        <div class="audience-list">
+
+            <div class="audience-item">
+                <strong>Students & lifelong learners</strong>
+                <span>↗</span>
+            </div>
+
+            <div class="audience-item">
+                <strong>Career-focused professionals</strong>
+                <span>↗</span>
+            </div>
+
+            <div class="audience-item">
+                <strong>Travelers & explorers</strong>
+                <span>↗</span>
+            </div>
+
+            <div class="audience-item">
+                <strong>Anyone building confidence</strong>
+                <span>↗</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     FINAL CALL TO ACTION
+===================================== -->
+
+<section class="final-cta" id="contact">
+
+    <div class="container">
+
+        <span class="section-label">
+            YOUR NEXT CHAPTER
+        </span>
+
+        <h2>
+            The world is full of opportunities.
+            <span>Make English your advantage.</span>
+        </h2>
+
+        <p>
+            Start where you are. Learn at your pace.
+            Keep moving towards the person you want to become.
+        </p>
+
+        <a href="mailto:hello@englishup.com" class="button-primary">
+            Let's get started ↗
         </a>
 
-        <p>© 2026 EnglishUp. All rights reserved.</p>
+    </div>
 
-        <div class="footer-links">
-            <a href="#about">About</a>
-            <a href="#features">Features</a>
-            <a href="#contact">Contact</a>
+</section>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer class="footer">
+
+    <div class="container">
+
+        <div class="footer-main">
+
+            <div class="footer-brand">
+
+                <a href="#" class="logo">
+                    English<span>Up.</span>
+                </a>
+
+                <p>
+                    Learn with purpose. Speak with confidence.
+                    Open the door to new possibilities with EnglishUp.
+                </p>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Explore</h4>
+
+                <a href="#about">About us</a>
+                <a href="#capabilities">Our approach</a>
+                <a href="#paths">Learning paths</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Learning</h4>
+
+                <a href="#paths">Speaking</a>
+                <a href="#paths">Grammar</a>
+                <a href="#paths">Listening</a>
+                <a href="#paths">Writing</a>
+
+            </div>
+
+
+            <div class="footer-column">
+
+                <h4>Connect</h4>
+
+                <a href="mailto:hello@englishup.com">Email us</a>
+                <a href="#contact">Get started</a>
+                <a href="#contact">Contact</a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <span>© 2026 EnglishUp. All rights reserved.</span>
+
+            <span>Learn. Connect. Grow.</span>
+
         </div>
 
     </div>
@@ -1261,4 +1780,3 @@ footer {
 
 </body>
 </html>
-
