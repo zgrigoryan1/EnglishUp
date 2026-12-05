@@ -4,1843 +4,1474 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="EnglishUp — Learn English with confidence.">
-<title>EnglishUp — Learn English with Confidence</title>
+<title>EnglishUP — Learn. Grow. Speak.</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --navy: #101326;
-  --navy-light: #191d38;
-  --purple: #a99aff;
-  --purple-light: #e9e4ff;
-  --white: #ffffff;
-  --cream: #f7f6f3;
-  --text: #22243a;
-  --muted: #77798b;
+    --navy: #101326;
+    --navy-light: #191d38;
+    --purple: #A99AFF;
+    --purple-light: #D0C7FF;
+    --cream: #F8F7F4;
+    --white: #FFFFFF;
+    --text: #25263A;
+    --muted: #77798C;
+    --border: rgba(255,255,255,.12);
 }
 
 * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'DM Sans', sans-serif;
-  color: var(--text);
-  background: white;
-  overflow-x: hidden;
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
 }
 
 a {
-  text-decoration: none;
-  color: inherit;
+    color: inherit;
+    text-decoration: none;
 }
 
-/* =================================
-   ENGLISHUP 3D LETTER INTRO
-================================= */
+button {
+    font-family: inherit;
+}
+
+/* ==================================
+   INTRO ANIMATION
+================================== */
 
 .intro-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 999999;
-  background:
-    radial-gradient(circle at center, #202344 0%, #101326 60%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  animation: introExit .9s ease 3.5s forwards;
-}
-
-.intro-screen::before,
-.intro-screen::after {
-  content: "";
-  position: absolute;
-  border: 1px solid rgba(169,154,255,.12);
-  border-radius: 50%;
-  width: 520px;
-  height: 520px;
-  pointer-events: none;
-}
-
-.intro-screen::after {
-  width: 700px;
-  height: 700px;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background:
+        radial-gradient(circle at 50% 45%, #25264b 0%, #101326 55%, #090b18 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: introExit 1s ease 3.7s forwards;
 }
 
 .intro-content {
-  position: relative;
-  z-index: 2;
-  text-align: center;
-  width: 100%;
-  padding: 20px;
+    text-align: center;
 }
 
 .intro-word {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: nowrap;
-  gap: 0;
-  font-family: 'Manrope', sans-serif;
-  font-size: clamp(38px, 9vw, 100px);
-  font-weight: 800;
-  letter-spacing: -5px;
-  color: white;
-  perspective: 700px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(48px, 10vw, 105px);
+    font-weight: 800;
+    letter-spacing: -6px;
+    color: white;
+    perspective: 1000px;
 }
 
 .intro-word span {
-  display: inline-block;
-  position: relative;
-
-  --x: calc((mod(sibling-index() * 37, 5) - 2) * 65px);
-  --y: calc((mod(sibling-index() * 23, 5) - 2) * 55px);
-  --z: calc(mod(sibling-index() * 19, 4) * 70px);
-
-  opacity: 0;
-
-  transform:
-    translate3d(var(--x), var(--y), var(--z))
-    rotateX(100deg)
-    rotateY(70deg)
-    scale(.3);
-
-  filter: blur(12px);
-
-  animation: letterReveal 1.5s cubic-bezier(.16,1,.3,1) forwards;
-  animation-delay: calc(.15s + sibling-index() * .09s);
+    display: inline-block;
+    opacity: 0;
+    animation: letterReveal 1.1s cubic-bezier(.2,.8,.2,1) forwards;
 }
 
-.intro-word .up-letter,
+.intro-word span:nth-child(1) { --x: -500px; --y: -300px; --r: -180deg; animation-delay: .05s; }
+.intro-word span:nth-child(2) { --x: 400px; --y: -350px; --r: 160deg; animation-delay: .13s; }
+.intro-word span:nth-child(3) { --x: -450px; --y: 250px; --r: -220deg; animation-delay: .21s; }
+.intro-word span:nth-child(4) { --x: 350px; --y: 350px; --r: 180deg; animation-delay: .29s; }
+.intro-word span:nth-child(5) { --x: -300px; --y: -400px; --r: -150deg; animation-delay: .37s; }
+.intro-word span:nth-child(6) { --x: 500px; --y: 200px; --r: 200deg; animation-delay: .45s; }
+.intro-word span:nth-child(7) { --x: -400px; --y: 300px; --r: -180deg; animation-delay: .53s; }
+.intro-word span:nth-child(8) { --x: 300px; --y: -300px; --r: 150deg; animation-delay: .61s; }
+.intro-word span:nth-child(9) { --x: -350px; --y: 400px; --r: -190deg; animation-delay: .69s; }
+.intro-word span:nth-child(10) { --x: 450px; --y: -250px; --r: 180deg; animation-delay: .77s; }
+
+.intro-word .up-letter {
+    color: var(--purple);
+}
+
 .intro-word .dot {
-  color: var(--purple);
+    color: var(--purple);
 }
 
 @keyframes letterReveal {
-  0% {
-    opacity: 0;
-    transform:
-      translate3d(var(--x),var(--y),var(--z))
-      rotateX(100deg)
-      rotateY(70deg)
-      scale(.3);
-    filter: blur(12px);
-  }
-
-  65% {
-    opacity: 1;
-    filter: blur(1px);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translate3d(0,0,0) rotateX(0) rotateY(0) scale(1);
-    filter: blur(0);
-  }
+    0% {
+        opacity: 0;
+        transform:
+            translate3d(var(--x), var(--y), -500px)
+            rotate(var(--r))
+            scale(.2);
+        filter: blur(15px);
+    }
+    70% {
+        opacity: 1;
+        filter: blur(0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0,0,0) rotate(0) scale(1);
+        filter: blur(0);
+    }
 }
 
 .intro-caption {
-  margin-top: 28px;
-  color: var(--purple);
-  font-size: 11px;
-  letter-spacing: 5px;
-  font-weight: 600;
-  opacity: 0;
-  animation: captionReveal 1s ease 1.5s forwards;
+    color: var(--purple-light);
+    font-size: 11px;
+    letter-spacing: 7px;
+    margin-top: 25px;
+    opacity: 0;
+    animation: captionReveal .8s ease 1.6s forwards;
 }
 
 @keyframes captionReveal {
-  to {
-    opacity: 1;
-    letter-spacing: 7px;
-  }
+    to {
+        opacity: 1;
+        letter-spacing: 5px;
+    }
 }
 
 @keyframes introExit {
-  to {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
 }
 
-/* =================================
-   HEADER
-================================= */
+/* ==================================
+   GLOBAL HOVER EFFECTS
+================================== */
 
-.header {
-  width: 100%;
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 10;
-  padding: 25px 7%;
+a, button, .card, .feature-card, .path-card,
+.audience-card, .stat-card, .social-link {
+    transition:
+        transform .4s cubic-bezier(.2,.8,.2,1),
+        box-shadow .4s ease,
+        background .4s ease,
+        color .4s ease,
+        border-color .4s ease;
+}
+
+a:hover {
+    color: var(--purple);
+}
+
+button, a, .card, .feature-card, .path-card,
+.audience-card, .social-link {
+    cursor: pointer;
+}
+
+button:hover, .btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px rgba(169,154,255,.3);
+}
+
+.card:hover,
+.feature-card:hover,
+.path-card:hover,
+.audience-card:hover,
+.stat-card:hover {
+    transform: translateY(-9px);
+}
+
+/* ==================================
+   NAVIGATION
+================================== */
+
+header {
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    padding: 27px 7%;
 }
 
 .navbar {
-  max-width: 1300px;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+    max-width: 1300px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .logo {
-  font-family: 'Manrope', sans-serif;
-  font-size: 27px;
-  font-weight: 800;
-  color: white;
-  letter-spacing: -1.5px;
+    font-family: 'Manrope', sans-serif;
+    color: white;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
 }
 
 .logo span {
-  color: var(--purple);
+    color: var(--purple);
 }
 
 .nav-links {
-  display: flex;
-  gap: 38px;
-  list-style: none;
-  color: #d6d6e3;
-  font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 35px;
 }
 
 .nav-links a {
-  transition: color .3s;
+    color: rgba(255,255,255,.78);
+    font-size: 13px;
+    font-weight: 600;
 }
 
 .nav-links a:hover {
-  color: var(--purple);
+    color: var(--purple);
+    transform: translateY(-2px);
 }
 
-.nav-button {
-  padding: 12px 23px;
-  background: var(--purple);
-  color: var(--navy);
-  border-radius: 30px;
-  font-size: 13px;
-  font-weight: 700;
-  transition: .3s;
+.nav-btn {
+    background: var(--purple);
+    color: var(--navy) !important;
+    padding: 13px 22px;
+    border-radius: 50px;
+    font-weight: 800 !important;
 }
 
-.nav-button:hover {
-  background: white;
-  transform: translateY(-3px);
+.nav-btn:hover {
+    background: white;
+    box-shadow: 0 8px 25px rgba(169,154,255,.3);
 }
 
-/* =================================
+/* ==================================
    HERO
-================================= */
+================================== */
 
 .hero {
-  min-height: 760px;
-  background:
-    radial-gradient(circle at 78% 48%, rgba(169,154,255,.19), transparent 27%),
-    linear-gradient(135deg, #101326 0%, #171a34 100%);
-  display: flex;
-  align-items: center;
-  padding: 140px 7% 100px;
-  overflow: hidden;
-  position: relative;
+    min-height: 760px;
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 150px 7% 110px;
 }
 
 .hero::before {
-  content: "";
-  position: absolute;
-  width: 500px;
-  height: 500px;
-  border: 1px solid rgba(169,154,255,.12);
-  border-radius: 50%;
-  right: 10%;
-  top: 16%;
-}
-
-.hero::after {
-  content: "";
-  position: absolute;
-  width: 380px;
-  height: 380px;
-  border: 1px solid rgba(169,154,255,.12);
-  border-radius: 50%;
-  right: 14%;
-  top: 24%;
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    right: -100px;
+    top: 40px;
+    background: radial-gradient(circle, rgba(169,154,255,.2), transparent 70%);
+    filter: blur(30px);
 }
 
 .hero-container {
-  max-width: 1300px;
-  width: 100%;
-  margin: auto;
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  align-items: center;
-  gap: 60px;
-  position: relative;
-  z-index: 2;
+    width: 100%;
+    max-width: 1300px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 60px;
+    position: relative;
+    z-index: 2;
 }
 
 .hero-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--purple);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 16px;
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    color: var(--purple-light);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 28px;
 }
 
 .hero-label::before {
-  content: "";
-  width: 25px;
-  height: 1px;
-  background: var(--purple);
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: var(--purple);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--purple);
 }
 
 .hero h1 {
-  font-family: 'Manrope', sans-serif;
-  font-size: clamp(46px, 6vw, 76px);
-  line-height: 1.08;
-  letter-spacing: -4px;
-  color: white;
-  font-weight: 700;
-  max-width: 700px;
+    color: white;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(48px, 6.2vw, 82px);
+    line-height: 1.05;
+    letter-spacing: -5px;
+    font-weight: 800;
+    max-width: 680px;
 }
 
 .hero h1 span {
-  color: var(--purple);
+    color: var(--purple);
 }
 
 .hero-description {
-  color: #aaaabd;
-  font-size: 16px;
-  line-height: 1.9;
-  max-width: 470px;
-  margin: 28px 0 38px;
+    color: #a9abc0;
+    max-width: 480px;
+    line-height: 1.9;
+    font-size: 16px;
+    margin: 27px 0 35px;
 }
 
-.hero-buttons {
-  display: flex;
-  align-items: center;
-  gap: 25px;
-  flex-wrap: wrap;
+.hero-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
 }
 
-.primary-button {
-  display: inline-block;
-  padding: 16px 30px;
-  background: var(--purple);
-  color: var(--navy);
-  border-radius: 40px;
-  font-weight: 700;
-  font-size: 14px;
-  transition: .3s;
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px 27px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 800;
+    border: 1px solid transparent;
 }
 
-.primary-button:hover {
-  background: white;
-  transform: translateY(-4px);
-  box-shadow: 0 12px 30px rgba(169,154,255,.2);
+.btn-primary {
+    background: var(--purple);
+    color: var(--navy);
 }
 
-.secondary-button {
-  color: white;
-  font-size: 14px;
-  font-weight: 600;
-  transition: .3s;
+.btn-primary:hover {
+    background: white;
+    color: var(--navy);
 }
 
-.secondary-button:hover {
-  color: var(--purple);
+.btn-outline {
+    color: white;
+    border-color: rgba(255,255,255,.25);
 }
 
-/* HERO VISUAL */
+.btn-outline:hover {
+    border-color: var(--purple);
+    color: var(--purple);
+    background: rgba(169,154,255,.08);
+}
 
 .hero-visual {
-  min-height: 470px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
+    min-height: 440px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
 }
 
 .orbit {
-  width: 390px;
-  height: 390px;
-  border: 1px solid rgba(169,154,255,.35);
-  border-radius: 50%;
-  position: absolute;
-  animation: rotateOrbit 25s linear infinite;
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border: 1px solid rgba(169,154,255,.3);
+    border-radius: 50%;
+    animation: orbitSpin 22s linear infinite;
 }
 
-.orbit::before,
-.orbit::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  background: var(--purple);
+.orbit.two {
+    width: 490px;
+    height: 260px;
+    transform: rotate(-35deg);
+    border-color: rgba(169,154,255,.2);
 }
 
-.orbit::before {
-  width: 12px;
-  height: 12px;
-  top: 45px;
-  left: 55px;
-  box-shadow: 0 0 25px var(--purple);
+.orbit.three {
+    width: 270px;
+    height: 480px;
+    transform: rotate(45deg);
+    border-color: rgba(169,154,255,.16);
 }
 
-.orbit::after {
-  width: 8px;
-  height: 8px;
-  bottom: 50px;
-  right: 35px;
+@keyframes orbitSpin {
+    to { transform: rotate(360deg); }
 }
 
-.orbit-two {
-  width: 300px;
-  height: 300px;
-  border: 1px dashed rgba(169,154,255,.25);
-  border-radius: 50%;
-  position: absolute;
+.orbit-core {
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #c9bdff, #7665c8 55%, #332b68);
+    box-shadow:
+        0 0 70px rgba(169,154,255,.4),
+        inset -15px -20px 40px rgba(16,19,38,.3),
+        inset 10px 10px 30px rgba(255,255,255,.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-family: 'Manrope', sans-serif;
+    font-size: 35px;
+    font-weight: 800;
+    z-index: 2;
+    animation: coreFloat 5s ease-in-out infinite;
 }
 
-.hero-card {
-  width: 260px;
-  padding: 35px 28px;
-  background: rgba(255,255,255,.08);
-  border: 1px solid rgba(255,255,255,.15);
-  backdrop-filter: blur(15px);
-  border-radius: 25px;
-  color: white;
-  position: relative;
-  z-index: 2;
-  box-shadow: 0 30px 80px rgba(0,0,0,.25);
-  animation: floatCard 5s ease-in-out infinite;
+@keyframes coreFloat {
+    0%,100% { transform: translateY(0) rotate(-5deg); }
+    50% { transform: translateY(-18px) rotate(5deg); }
 }
 
-.card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 30px;
+.float-tag {
+    position: absolute;
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.15);
+    backdrop-filter: blur(15px);
+    color: white;
+    padding: 12px 17px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 3;
+    animation: tagFloat 4s ease-in-out infinite;
 }
 
-.card-icon {
-  width: 45px;
-  height: 45px;
-  border-radius: 14px;
-  background: var(--purple);
-  display: grid;
-  place-items: center;
-  color: var(--navy);
-  font-size: 22px;
-  font-weight: bold;
+.tag-one { top: 55px; right: 0; }
+.tag-two { bottom: 65px; left: 0; animation-delay: 1s; }
+.tag-three { bottom: 5px; right: 50px; animation-delay: 2s; }
+
+@keyframes tagFloat {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
 }
 
-.card-tag {
-  color: var(--purple);
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-.hero-card h3 {
-  font-family: 'Manrope', sans-serif;
-  font-size: 25px;
-  margin-bottom: 12px;
-}
-
-.hero-card p {
-  color: #b6b5c9;
-  font-size: 13px;
-  line-height: 1.7;
-}
-
-.progress {
-  height: 5px;
-  background: rgba(255,255,255,.15);
-  border-radius: 10px;
-  margin-top: 28px;
-  overflow: hidden;
-}
-
-.progress span {
-  display: block;
-  width: 75%;
-  height: 100%;
-  background: var(--purple);
-  border-radius: 10px;
-}
-
-.floating-word {
-  position: absolute;
-  background: #242844;
-  color: white;
-  border: 1px solid rgba(169,154,255,.3);
-  padding: 12px 20px;
-  border-radius: 30px;
-  font-size: 13px;
-  box-shadow: 0 10px 30px rgba(0,0,0,.2);
-}
-
-.word-one {
-  top: 55px;
-  right: 0;
-}
-
-.word-two {
-  bottom: 65px;
-  left: 0;
-}
-
-@keyframes rotateOrbit {
-  to { transform: rotate(360deg); }
-}
-
-@keyframes floatCard {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-15px); }
-}
-
-/* =================================
+/* ==================================
    TRUST BAR
-================================= */
+================================== */
 
 .trust-bar {
-  background: #f7f6fb;
-  padding: 32px 7%;
-  text-align: center;
+    background: white;
+    padding: 28px 7%;
+    border-bottom: 1px solid #eeeaf2;
 }
 
-.trust-bar p {
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 22px;
-  font-weight: 700;
+.trust-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
 }
 
-.trust-items {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 55px;
-  color: #77768c;
-  font-family: 'Manrope', sans-serif;
-  font-weight: 800;
-  font-size: 18px;
+.trust-item {
+    color: #77798b;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
 }
 
-/* =================================
+/* ==================================
    COMMON SECTIONS
-================================= */
+================================== */
 
 .section {
-  padding: 110px 7%;
+    padding: 110px 7%;
 }
 
 .section-container {
-  max-width: 1200px;
-  margin: auto;
+    max-width: 1200px;
+    margin: auto;
 }
 
-.section-label {
-  color: #9280df;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  text-transform: uppercase;
-  margin-bottom: 20px;
+.section-tag {
+    color: #8b7bd6;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 800;
+    margin-bottom: 18px;
+    text-transform: uppercase;
 }
 
 .section-title {
-  font-family: 'Manrope', sans-serif;
-  font-size: clamp(34px, 4vw, 52px);
-  line-height: 1.2;
-  letter-spacing: -2px;
-  color: var(--navy);
-  max-width: 700px;
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(35px, 4.5vw, 55px);
+    letter-spacing: -2.5px;
+    line-height: 1.15;
+    font-weight: 800;
 }
 
 .section-description {
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.9;
-  max-width: 560px;
-  margin-top: 22px;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+    max-width: 560px;
+    margin-top: 22px;
 }
 
-/* =================================
+/* ==================================
    ABOUT
-================================= */
+================================== */
 
 .about {
-  background: var(--cream);
+    background: var(--cream);
 }
 
 .about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 100px;
-  align-items: center;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    align-items: center;
 }
 
 .about-visual {
-  min-height: 420px;
-  background: #e9e4f8;
-  border-radius: 25px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
+    min-height: 420px;
+    border-radius: 30px;
+    background:
+        radial-gradient(circle at 30% 30%, #d9d0ff, transparent 40%),
+        linear-gradient(135deg, #25294a, #101326);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
 }
 
-.about-circle {
-  width: 270px;
-  height: 270px;
-  border-radius: 50%;
-  background: var(--navy);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-family: 'Manrope', sans-serif;
-  font-size: 55px;
-  font-weight: 800;
-  letter-spacing: -4px;
-  box-shadow: 0 25px 60px rgba(16,19,38,.2);
-  transition: .5s;
+.about-visual::before,
+.about-visual::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    width: 300px;
+    height: 300px;
+    transform: rotate(35deg) scaleY(.6);
 }
 
-.about-visual:hover .about-circle {
-  transform: scale(1.08) rotate(-5deg);
+.about-visual::after {
+    width: 400px;
+    height: 400px;
+    transform: rotate(-35deg) scaleY(.6);
 }
 
-.about-small-card {
-  position: absolute;
-  bottom: 35px;
-  right: 25px;
-  background: white;
-  border-radius: 15px;
-  padding: 18px 23px;
-  box-shadow: 0 15px 40px rgba(0,0,0,.08);
-  font-size: 12px;
-  font-weight: 700;
+.about-visual-text {
+    color: white;
+    font-family: 'Manrope', sans-serif;
+    font-size: 55px;
+    font-weight: 800;
+    z-index: 2;
 }
 
-.about-small-card span {
-  color: #9280df;
-  display: block;
-  font-size: 22px;
-  margin-bottom: 4px;
+.about-visual-text span {
+    color: var(--purple);
+}
+
+.about-content .section-description {
+    margin-bottom: 30px;
 }
 
 .about-points {
-  margin-top: 30px;
-  display: grid;
-  gap: 17px;
+    display: grid;
+    gap: 17px;
 }
 
 .about-point {
-  display: flex;
-  gap: 13px;
-  align-items: center;
-  font-size: 14px;
-  color: #55576a;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 14px;
+    font-weight: 700;
 }
 
 .check {
-  width: 25px;
-  height: 25px;
-  background: var(--purple-light);
-  color: #7764cb;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-size: 13px;
-  flex-shrink: 0;
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    background: #e8e2ff;
+    color: #7665c8;
+    border-radius: 50%;
 }
 
-/* =================================
+/* ==================================
    STATS
-================================= */
+================================== */
 
 .stats {
-  background: var(--navy);
-  padding: 75px 7%;
+    background: var(--navy);
+    color: white;
+    padding: 65px 7%;
 }
 
 .stats-grid {
-  max-width: 1200px;
-  margin: auto;
-  display: grid;
-  grid-template-columns: repeat(4,1fr);
-  gap: 30px;
-  text-align: center;
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    text-align: center;
+    padding: 25px 10px;
+    border-radius: 20px;
+}
+
+.stat-card:hover {
+    background: rgba(169,154,255,.09);
 }
 
 .stat-number {
-  font-family: 'Manrope', sans-serif;
-  font-size: 42px;
-  color: var(--purple);
-  font-weight: 800;
-  letter-spacing: -2px;
+    font-family: 'Manrope', sans-serif;
+    font-size: 43px;
+    font-weight: 800;
+    color: var(--purple);
 }
 
 .stat-label {
-  color: #b4b3c4;
-  font-size: 13px;
-  margin-top: 8px;
+    color: #aaaabd;
+    font-size: 12px;
+    margin-top: 8px;
 }
 
-/* =================================
+/* ==================================
    FEATURES
-================================= */
+================================== */
 
 .features {
-  background: white;
+    background: white;
 }
 
-.features-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 40px;
-  margin-bottom: 55px;
+.section-heading-center {
+    text-align: center;
+    margin-bottom: 55px;
 }
 
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 22px;
+.section-heading-center .section-description {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 23px;
 }
 
 .feature-card {
-  padding: 38px 30px;
-  border: 1px solid #ecebf2;
-  border-radius: 20px;
-  background: white;
-  transition: .35s;
+    padding: 34px;
+    border-radius: 23px;
+    border: 1px solid #eeeaf3;
+    background: #fff;
+    min-height: 260px;
 }
 
 .feature-card:hover {
-  transform: translateY(-9px);
-  border-color: var(--purple);
-  box-shadow: 0 20px 50px rgba(16,19,38,.07);
+    border-color: var(--purple);
+    box-shadow: 0 20px 50px rgba(40,35,75,.09);
+    background: #fbfaff;
 }
 
 .feature-icon {
-  width: 55px;
-  height: 55px;
-  border-radius: 16px;
-  display: grid;
-  place-items: center;
-  background: var(--purple-light);
-  color: #7664c9;
-  font-size: 23px;
-  margin-bottom: 27px;
+    width: 55px;
+    height: 55px;
+    display: grid;
+    place-items: center;
+    border-radius: 17px;
+    background: #eeeaff;
+    color: #7765c9;
+    font-size: 24px;
+    margin-bottom: 27px;
+    transition: transform .4s ease;
+}
+
+.feature-card:hover .feature-icon {
+    transform: rotate(-10deg) scale(1.12);
 }
 
 .feature-card h3 {
-  font-family: 'Manrope', sans-serif;
-  font-size: 19px;
-  margin-bottom: 14px;
-  color: var(--navy);
+    font-family: 'Manrope', sans-serif;
+    font-size: 19px;
+    margin-bottom: 13px;
 }
 
 .feature-card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.9;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
 }
 
-/* =================================
+/* ==================================
    LEARNING PATHS
-================================= */
+================================== */
 
 .paths {
-  background: var(--cream);
-}
-
-.paths-heading {
-  text-align: center;
-  margin-bottom: 55px;
-}
-
-.paths-heading .section-title,
-.paths-heading .section-description {
-  margin-left: auto;
-  margin-right: auto;
+    background: #f1eff8;
 }
 
 .paths-grid {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 22px;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 23px;
+    margin-top: 50px;
 }
 
 .path-card {
-  background: white;
-  padding: 35px;
-  border-radius: 20px;
-  transition: .3s;
-  border: 1px solid transparent;
+    background: white;
+    padding: 32px;
+    border-radius: 22px;
+    border: 1px solid transparent;
 }
 
 .path-card:hover {
-  transform: translateY(-7px);
-  border-color: var(--purple);
+    border-color: var(--purple);
+    box-shadow: 0 20px 45px rgba(40,35,75,.1);
 }
 
-.path-level {
-  display: inline-block;
-  background: var(--purple-light);
-  color: #7664c9;
-  padding: 7px 13px;
-  border-radius: 20px;
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  margin-bottom: 23px;
+.path-number {
+    color: #9a8ce1;
+    font-family: 'Manrope', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
 }
 
 .path-card h3 {
-  font-family: 'Manrope', sans-serif;
-  font-size: 23px;
-  margin-bottom: 13px;
-  color: var(--navy);
+    font-size: 21px;
+    margin: 25px 0 12px;
+    font-family: 'Manrope', sans-serif;
 }
 
 .path-card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-  margin-bottom: 25px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 25px;
 }
 
 .path-link {
-  color: #7664c9;
-  font-size: 13px;
-  font-weight: 700;
+    color: #8272cf;
+    font-size: 12px;
+    font-weight: 800;
 }
 
-/* =================================
+.path-card:hover .path-link {
+    letter-spacing: 1px;
+}
+
+/* ==================================
    AUDIENCE
-================================= */
+================================== */
 
 .audience {
-  background: white;
+    background: white;
 }
 
 .audience-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 70px;
-  align-items: center;
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 22px;
+    margin-top: 45px;
 }
 
-.audience-list {
-  display: grid;
-  gap: 15px;
+.audience-card {
+    padding: 30px;
+    border-radius: 22px;
+    background: #f8f7fb;
+    border: 1px solid #efedf5;
 }
 
-.audience-item {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding: 22px;
-  background: #f8f7fb;
-  border-radius: 15px;
-  transition: .3s;
+.audience-card:hover {
+    background: #f0edff;
+    border-color: var(--purple);
 }
 
-.audience-item:hover {
-  background: var(--purple-light);
-  transform: translateX(6px);
+.audience-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
 }
 
-.audience-item .feature-icon {
-  margin: 0;
-  width: 45px;
-  height: 45px;
-  flex-shrink: 0;
+.audience-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 13px;
 }
 
-.audience-item h3 {
-  font-size: 15px;
-  color: var(--navy);
-  margin-bottom: 4px;
-}
-
-.audience-item p {
-  font-size: 12px;
-  color: var(--muted);
-}
-
-/* =================================
+/* ==================================
    CTA
-================================= */
+================================== */
 
 .cta {
-  background: var(--navy);
-  padding: 100px 7%;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
-}
-
-.cta::before,
-.cta::after {
-  content: "";
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  border: 1px solid rgba(169,154,255,.2);
-  border-radius: 50%;
+    background: var(--navy);
+    padding: 100px 7%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
 }
 
 .cta::before {
-  top: -180px;
-  left: -80px;
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: rgba(169,154,255,.15);
+    border-radius: 50%;
+    filter: blur(100px);
+    top: -250px;
+    left: calc(50% - 250px);
 }
 
-.cta::after {
-  bottom: -180px;
-  right: -80px;
+.cta-content {
+    max-width: 750px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
 }
 
 .cta h2 {
-  color: white;
-  font-family: 'Manrope', sans-serif;
-  font-size: clamp(35px,5vw,57px);
-  letter-spacing: -2px;
-  line-height: 1.2;
-  max-width: 750px;
-  margin: 0 auto;
-  position: relative;
-  z-index: 1;
+    font-family: 'Manrope', sans-serif;
+    color: white;
+    font-size: clamp(38px,5vw,58px);
+    letter-spacing: -2px;
+    line-height: 1.15;
+}
+
+.cta h2 span {
+    color: var(--purple);
 }
 
 .cta p {
-  color: #aaaabd;
-  margin: 22px auto 35px;
-  font-size: 15px;
-  line-height: 1.8;
-  max-width: 500px;
-  position: relative;
-  z-index: 1;
+    color: #a9abc0;
+    line-height: 1.8;
+    margin: 23px auto 30px;
+    max-width: 520px;
 }
 
-.cta .primary-button {
-  position: relative;
-  z-index: 1;
-}
-
-/* =================================
+/* ==================================
    CONTACT
-================================= */
+================================== */
 
 .contact {
-  background: var(--cream);
+    background: var(--cream);
 }
 
 .contact-grid {
-  display: grid;
-  grid-template-columns: .9fr 1.1fr;
-  gap: 80px;
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 70px;
 }
 
-.contact-info {
-  margin-top: 35px;
-  display: grid;
-  gap: 22px;
+.contact-details {
+    margin-top: 30px;
+    display: grid;
+    gap: 20px;
 }
 
-.contact-info div {
-  color: #5f6071;
-  font-size: 14px;
+.contact-detail {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
 }
 
-.contact-info strong {
-  display: block;
-  color: var(--navy);
-  margin-bottom: 5px;
+.contact-icon {
+    width: 43px;
+    height: 43px;
+    background: #e9e4ff;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    color: #7665c8;
 }
 
 .contact-form {
-  background: white;
-  padding: 40px;
-  border-radius: 20px;
-  box-shadow: 0 15px 50px rgba(16,19,38,.04);
-}
-
-.contact-form h3 {
-  font-family: 'Manrope', sans-serif;
-  font-size: 23px;
-  color: var(--navy);
-  margin-bottom: 25px;
-}
-
-.contact-form label {
-  display: block;
-  font-size: 12px;
-  font-weight: 700;
-  color: #55576a;
-  margin-bottom: 9px;
+    background: white;
+    padding: 35px;
+    border-radius: 25px;
+    box-shadow: 0 15px 50px rgba(30,25,60,.05);
 }
 
 .contact-form input,
 .contact-form textarea {
-  width: 100%;
-  padding: 14px 16px;
-  border: 1px solid #e8e7ee;
-  border-radius: 10px;
-  margin-bottom: 20px;
-  font-family: inherit;
-  font-size: 13px;
-  outline: none;
-  transition: .3s;
+    width: 100%;
+    border: 1px solid #e9e6ef;
+    background: #faf9fc;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 15px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border .3s ease, box-shadow .3s ease;
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-  border-color: var(--purple);
-  box-shadow: 0 0 0 3px rgba(169,154,255,.12);
+    border-color: var(--purple);
+    box-shadow: 0 0 0 4px rgba(169,154,255,.12);
 }
 
 .contact-form textarea {
-  min-height: 120px;
-  resize: vertical;
+    min-height: 130px;
+    resize: vertical;
 }
 
 .contact-form button {
-  border: none;
-  cursor: pointer;
-  font-family: inherit;
+    border: none;
+    width: 100%;
 }
 
-/* =================================
+/* ==================================
    FOOTER
-================================= */
+================================== */
 
-.footer {
-  background: #0b0e1d;
-  padding: 55px 7% 25px;
-  color: white;
+footer {
+    background: #0b0e1e;
+    padding: 55px 7% 25px;
+    color: white;
 }
 
-.footer-top {
-  max-width: 1200px;
-  margin: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 30px;
-  padding-bottom: 35px;
-  border-bottom: 1px solid rgba(255,255,255,.1);
+.footer-inner {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
 }
 
-.footer-text {
-  color: #9394a8;
-  font-size: 13px;
-  margin-top: 10px;
+.footer-description {
+    color: #9294a8;
+    font-size: 13px;
+    margin-top: 12px;
 }
 
 .footer-links {
-  display: flex;
-  gap: 28px;
-  flex-wrap: wrap;
-  color: #c2c2d0;
-  font-size: 13px;
+    display: flex;
+    gap: 25px;
+    flex-wrap: wrap;
 }
 
-.footer-links a:hover {
-  color: var(--purple);
+.footer-links a {
+    color: #b5b5c5;
+    font-size: 12px;
 }
 
 .footer-bottom {
-  max-width: 1200px;
-  margin: auto;
-  padding-top: 23px;
-  color: #77798b;
-  font-size: 11px;
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding-top: 22px;
+    border-top: 1px solid rgba(255,255,255,.1);
+    color: #77798c;
+    font-size: 11px;
 }
 
-/* =================================
-   RESPONSIVE
-================================= */
+/* ==================================
+   IMAGE HOVER
+================================== */
 
-@media (max-width: 900px) {
-  .hero-container,
-  .about-grid,
-  .audience-grid,
-  .contact-grid {
-    grid-template-columns: 1fr;
-    gap: 50px;
-  }
-
-  .hero {
-    padding-top: 150px;
-  }
-
-  .hero-visual {
-    min-height: 420px;
-  }
-
-  .about-visual {
-    min-height: 350px;
-  }
-
-  .feature-grid,
-  .paths-grid {
-    grid-template-columns: repeat(2,1fr);
-  }
-
-  .stats-grid {
-    grid-template-columns: repeat(2,1fr);
-    row-gap: 40px;
-  }
-
-  .features-heading {
-    align-items: start;
-    flex-direction: column;
-  }
+img {
+    max-width: 100%;
+    display: block;
+    transition: transform .6s cubic-bezier(.2,.8,.2,1);
 }
 
-@media (max-width: 600px) {
-  .header {
-    padding: 20px 6%;
-  }
-
-  .nav-links {
-    display: none;
-  }
-
-  .logo {
-    font-size: 24px;
-  }
-
-  .nav-button {
-    padding: 10px 17px;
-    font-size: 11px;
-  }
-
-  .hero {
-    min-height: auto;
-    padding: 145px 6% 65px;
-  }
-
-  .hero h1 {
-    font-size: 46px;
-    letter-spacing: -2.5px;
-  }
-
-  .hero-description {
-    font-size: 14px;
-  }
-
-  .hero-visual {
-    min-height: 350px;
-  }
-
-  .orbit {
-    width: 300px;
-    height: 300px;
-  }
-
-  .orbit-two {
-    width: 240px;
-    height: 240px;
-  }
-
-  .hero-card {
-    width: 225px;
-    padding: 27px 22px;
-  }
-
-  .floating-word {
-    font-size: 11px;
-    padding: 9px 14px;
-  }
-
-  .word-one {
-    right: -5px;
-    top: 25px;
-  }
-
-  .word-two {
-    left: -5px;
-    bottom: 25px;
-  }
-
-  .trust-items {
-    gap: 22px;
-    font-size: 14px;
-  }
-
-  .section {
-    padding: 75px 6%;
-  }
-
-  .section-title {
-    font-size: 36px;
-  }
-
-  .about-visual {
-    min-height: 290px;
-  }
-
-  .about-circle {
-    width: 200px;
-    height: 200px;
-    font-size: 43px;
-  }
-
-  .feature-grid,
-  .paths-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .stats {
-    padding: 60px 6%;
-  }
-
-  .stat-number {
-    font-size: 34px;
-  }
-
-  .stat-label {
-    font-size: 11px;
-  }
-
-  .contact-form {
-    padding: 25px;
-  }
-
-  .footer-top {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .footer-links {
-    gap: 18px;
-  }
-
-  .cta {
-    padding: 75px 6%;
-  }
-
-  .intro-word {
-    font-size: clamp(30px, 8vw, 42px);
-    letter-spacing: -2px;
-  }
-
-  .intro-caption {
-    font-size: 9px;
-    letter-spacing: 3px;
-  }
-
-  .intro-screen::before {
-    width: 300px;
-    height: 300px;
-  }
-
-  .intro-screen::after {
-    width: 420px;
-    height: 420px;
-  }
+img:hover {
+    transform: scale(1.04);
 }
 
-/* =================================
+/* ==================================
    ACCESSIBILITY
-================================= */
+================================== */
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
 
-  .intro-screen {
-    animation-duration: .01ms;
-    animation-delay: .5s;
-  }
+/* ==================================
+   RESPONSIVE
+================================== */
 
-  .intro-word span,
-  .intro-caption {
-    animation-duration: .01ms;
-    animation-delay: 0s;
-    opacity: 1;
-    filter: none;
-    transform: none;
-  }
+@media(max-width: 950px) {
+    .hero-container,
+    .about-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
 
-  .orbit,
-  .hero-card {
-    animation: none;
-  }
+    .hero {
+        padding-top: 150px;
+    }
+
+    .hero-visual {
+        min-height: 400px;
+    }
+
+    .features-grid,
+    .paths-grid,
+    .audience-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .about-grid {
+        gap: 45px;
+    }
+}
+
+@media(max-width: 650px) {
+    header {
+        padding: 22px 6%;
+    }
+
+    .nav-links {
+        gap: 13px;
+    }
+
+    .nav-links a:not(.nav-btn) {
+        display: none;
+    }
+
+    .nav-btn {
+        padding: 11px 17px;
+        font-size: 11px !important;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 140px 6% 70px;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .hero-visual {
+        min-height: 340px;
+        transform: scale(.8);
+        margin: -20px 0;
+    }
+
+    .section {
+        padding: 75px 6%;
+    }
+
+    .features-grid,
+    .paths-grid,
+    .audience-grid,
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        gap: 5px;
+    }
+
+    .trust-inner {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .about-visual {
+        min-height: 300px;
+    }
+
+    .about-visual-text {
+        font-size: 42px;
+    }
+
+    .contact-form {
+        padding: 23px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .intro-word {
+        letter-spacing: -3px;
+    }
+
+    .intro-caption {
+        letter-spacing: 3px;
+        font-size: 9px;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<!-- =================================
-     INTRO SCREEN
-================================= -->
-
-<div class="intro-screen" aria-label="EnglishUp introduction">
-  <div class="intro-content">
-
-    <p class="intro-word" aria-label="EnglishUP">
-      <span aria-hidden="true">E</span>
-      <span aria-hidden="true">n</span>
-      <span aria-hidden="true">g</span>
-      <span aria-hidden="true">l</span>
-      <span aria-hidden="true">i</span>
-      <span aria-hidden="true">s</span>
-      <span aria-hidden="true">h</span>
-      <span aria-hidden="true" class="up-letter">U</span>
-      <span aria-hidden="true" class="up-letter">P</span>
-      <span aria-hidden="true" class="dot">.</span>
-    </p>
-
-    <p class="intro-caption">LEARN. GROW. SPEAK.</p>
-
-  </div>
+<!-- INTRO SCREEN -->
+<div class="intro-screen">
+    <div class="intro-content">
+        <p class="intro-word" aria-label="EnglishUP">
+            <span aria-hidden="true">E</span>
+            <span aria-hidden="true">n</span>
+            <span aria-hidden="true">g</span>
+            <span aria-hidden="true">l</span>
+            <span aria-hidden="true">i</span>
+            <span aria-hidden="true">s</span>
+            <span aria-hidden="true">h</span>
+            <span class="up-letter" aria-hidden="true">U</span>
+            <span class="up-letter" aria-hidden="true">P</span>
+            <span class="dot" aria-hidden="true">.</span>
+        </p>
+        <p class="intro-caption">LEARN. GROW. SPEAK.</p>
+    </div>
 </div>
 
-<!-- =================================
-     HEADER
-================================= -->
+<!-- HEADER -->
+<header>
+    <nav class="navbar">
+        <a href="#" class="logo">English<span>UP</span>.</a>
 
-<header class="header">
-  <nav class="navbar">
-
-    <a href="#home" class="logo">English<span>Up.</span></a>
-
-    <ul class="nav-links">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="#features">Features</a></li>
-      <li><a href="#courses">Courses</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-
-    <a href="#courses" class="nav-button">Get Started ↗</a>
-
-  </nav>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#paths">Learning paths</a>
+            <a href="#contact">Contact</a>
+            <a href="#contact" class="nav-btn">Get started ↗</a>
+        </div>
+    </nav>
 </header>
 
-<!-- =================================
-     HERO
-================================= -->
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-container">
 
-<section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-label">YOUR ENGLISH JOURNEY STARTS HERE</div>
 
-  <div class="hero-container">
+            <h1>
+                Speak with<br>
+                confidence.<br>
+                <span>Grow without</span><br>
+                limits.
+            </h1>
 
-    <div class="hero-content">
+            <p class="hero-description">
+                Build real-world English skills, express yourself naturally
+                and unlock new opportunities with a learning experience
+                designed around you.
+            </p>
 
-      <div class="hero-label">
-        Your English journey starts here
-      </div>
-
-      <h1>
-        Speak English with
-        <span>confidence.</span>
-      </h1>
-
-      <p class="hero-description">
-        Discover a smarter and more engaging way to learn English.
-        Build your skills, express yourself, and open doors to new opportunities.
-      </p>
-
-      <div class="hero-buttons">
-        <a href="#courses" class="primary-button">Explore Courses ↗</a>
-        <a href="#about" class="secondary-button">Discover EnglishUp →</a>
-      </div>
-
-    </div>
-
-    <div class="hero-visual">
-
-      <div class="orbit"></div>
-      <div class="orbit-two"></div>
-
-      <div class="floating-word word-one">Hello, World!</div>
-      <div class="floating-word word-two">Keep Learning ✦</div>
-
-      <div class="hero-card">
-
-        <div class="card-top">
-          <div class="card-icon">A+</div>
-          <span class="card-tag">YOUR PROGRESS</span>
+            <div class="hero-actions">
+                <a href="#paths" class="btn btn-primary">Explore learning paths ↗</a>
+                <a href="#about" class="btn btn-outline">Discover EnglishUP</a>
+            </div>
         </div>
 
-        <h3>Learn. Grow. Speak.</h3>
+        <div class="hero-visual">
+            <div class="orbit"></div>
+            <div class="orbit two"></div>
+            <div class="orbit three"></div>
 
-        <p>
-          Every new word brings you closer to your goals.
-          Make English a part of your everyday life.
-        </p>
+            <div class="orbit-core">UP.</div>
 
-        <div class="progress">
-          <span></span>
+            <div class="float-tag tag-one">✦ Speak naturally</div>
+            <div class="float-tag tag-two">✧ Learn every day</div>
+            <div class="float-tag tag-three">↗ Grow confidently</div>
         </div>
 
-      </div>
     </div>
-
-  </div>
 </section>
 
-<!-- =================================
-     TRUST BAR
-================================= -->
-
+<!-- TRUST BAR -->
 <section class="trust-bar">
-
-  <p>A better way to build your English skills</p>
-
-  <div class="trust-items">
-    <span>Learn</span>
-    <span>Practice</span>
-    <span>Improve</span>
-    <span>Communicate</span>
-    <span>Achieve</span>
-  </div>
-
+    <div class="trust-inner">
+        <div class="trust-item">PERSONALIZED LEARNING</div>
+        <div class="trust-item">REAL-LIFE ENGLISH</div>
+        <div class="trust-item">PRACTICAL SKILLS</div>
+        <div class="trust-item">YOUR OWN PACE</div>
+    </div>
 </section>
 
-<!-- =================================
-     ABOUT
-================================= -->
-
+<!-- ABOUT -->
 <section class="section about" id="about">
+    <div class="section-container about-grid">
 
-  <div class="section-container about-grid">
+        <div class="about-visual">
+            <div class="about-visual-text">English<span>UP</span>.</div>
+        </div>
 
-    <div class="about-visual">
+        <div class="about-content">
+            <div class="section-tag">ABOUT ENGLISHUP</div>
 
-      <div class="about-circle">EN.</div>
+            <h2 class="section-title">
+                More than learning.<br>
+                A new way to grow.
+            </h2>
 
-      <div class="about-small-card">
-        <span>✦</span>
-        Learn something new every day
-      </div>
+            <p class="section-description">
+                EnglishUP is built around one simple idea:
+                learning English should help you live, communicate
+                and achieve more. We focus on practical communication,
+                confidence and meaningful progress.
+            </p>
+
+            <div class="about-points">
+                <div class="about-point">
+                    <span class="check">✓</span>
+                    Learn at your own pace
+                </div>
+                <div class="about-point">
+                    <span class="check">✓</span>
+                    Build confidence step by step
+                </div>
+                <div class="about-point">
+                    <span class="check">✓</span>
+                    Focus on practical communication
+                </div>
+            </div>
+        </div>
 
     </div>
-
-    <div class="about-content">
-
-      <div class="section-label">About EnglishUp</div>
-
-      <h2 class="section-title">
-        English is more than a language. It's an opportunity.
-      </h2>
-
-      <p class="section-description">
-        At EnglishUp, we believe that learning English should feel
-        inspiring, practical, and accessible. Our goal is to help
-        learners become more confident in everyday communication
-        and achieve their personal and professional goals.
-      </p>
-
-      <div class="about-points">
-
-        <div class="about-point">
-          <span class="check">✓</span>
-          Practical English for real-life situations
-        </div>
-
-        <div class="about-point">
-          <span class="check">✓</span>
-          A clear and structured learning journey
-        </div>
-
-        <div class="about-point">
-          <span class="check">✓</span>
-          Learning at your own pace
-        </div>
-
-      </div>
-    </div>
-
-  </div>
 </section>
 
-<!-- =================================
-     STATS
-================================= -->
-
+<!-- STATS -->
 <section class="stats">
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">01</div>
+            <div class="stat-label">Your personal journey</div>
+        </div>
 
-  <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-number">24/7</div>
+            <div class="stat-label">Learn on your schedule</div>
+        </div>
 
-    <div>
-      <div class="stat-number">24/7</div>
-      <div class="stat-label">Learning inspiration</div>
+        <div class="stat-card">
+            <div class="stat-number">100%</div>
+            <div class="stat-label">Focus on your progress</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Possibilities ahead</div>
+        </div>
     </div>
-
-    <div>
-      <div class="stat-number">100%</div>
-      <div class="stat-label">Focus on progress</div>
-    </div>
-
-    <div>
-      <div class="stat-number">3+</div>
-      <div class="stat-label">Learning levels</div>
-    </div>
-
-    <div>
-      <div class="stat-number">∞</div>
-      <div class="stat-label">Possibilities</div>
-    </div>
-
-  </div>
 </section>
 
-<!-- =================================
-     FEATURES
-================================= -->
-
+<!-- FEATURES -->
 <section class="section features" id="features">
+    <div class="section-container">
 
-  <div class="section-container">
+        <div class="section-heading-center">
+            <div class="section-tag">WHY ENGLISHUP</div>
+            <h2 class="section-title">A smarter way to learn.</h2>
+            <p class="section-description">
+                Everything you need to make English part of your everyday life.
+            </p>
+        </div>
 
-    <div class="features-heading">
+        <div class="features-grid">
 
-      <div>
-        <div class="section-label">Why EnglishUp</div>
+            <div class="feature-card">
+                <div class="feature-icon">✦</div>
+                <h3>Speak with confidence</h3>
+                <p>Develop the confidence to express your thoughts and communicate naturally.</p>
+            </div>
 
-        <h2 class="section-title">
-          A learning experience designed around you.
-        </h2>
-      </div>
+            <div class="feature-card">
+                <div class="feature-icon">◎</div>
+                <h3>Learn your way</h3>
+                <p>Build a learning routine that fits your goals, lifestyle and personal pace.</p>
+            </div>
 
-      <p class="section-description">
-        Build your confidence step by step with a learning
-        experience that fits your goals and everyday life.
-      </p>
+            <div class="feature-card">
+                <div class="feature-icon">↗</div>
+                <h3>Real-life skills</h3>
+                <p>Focus on useful language you can apply in everyday conversations.</p>
+            </div>
 
+            <div class="feature-card">
+                <div class="feature-icon">◇</div>
+                <h3>Grow every day</h3>
+                <p>Make consistent progress through practice and meaningful learning.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">✧</div>
+                <h3>Build your vocabulary</h3>
+                <p>Discover useful expressions and words that make communication easier.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">∞</div>
+                <h3>Unlock opportunities</h3>
+                <p>Use English as a tool to explore new experiences and possibilities.</p>
+            </div>
+
+        </div>
     </div>
-
-    <div class="feature-grid">
-
-      <div class="feature-card">
-        <div class="feature-icon">✦</div>
-        <h3>Learn at Your Pace</h3>
-        <p>
-          Create a learning routine that works for you.
-          Make progress without unnecessary pressure.
-        </p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">◈</div>
-        <h3>Practical Knowledge</h3>
-        <p>
-          Focus on useful vocabulary, grammar, and
-          expressions for everyday communication.
-        </p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">↗</div>
-        <h3>Build Confidence</h3>
-        <p>
-          Improve your communication skills and feel
-          more comfortable expressing your ideas.
-        </p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">◎</div>
-        <h3>Clear Learning Goals</h3>
-        <p>
-          Follow a structured path and understand
-          what you are learning and why it matters.
-        </p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">⌁</div>
-        <h3>Everyday English</h3>
-        <p>
-          Learn expressions and vocabulary that you
-          can use in real conversations.
-        </p>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-icon">☆</div>
-        <h3>Keep Improving</h3>
-        <p>
-          Stay curious, practice consistently, and
-          celebrate every step of your progress.
-        </p>
-      </div>
-
-    </div>
-  </div>
 </section>
 
-<!-- =================================
-     LEARNING PATHS
-================================= -->
+<!-- LEARNING PATHS -->
+<section class="section paths" id="paths">
+    <div class="section-container">
 
-<section class="section paths" id="courses">
+        <div class="section-tag">FIND YOUR PATH</div>
+        <h2 class="section-title">Your goals.<br>Your learning journey.</h2>
 
-  <div class="section-container">
+        <p class="section-description">
+            Choose the direction that matches your goals and start moving forward.
+        </p>
 
-    <div class="paths-heading">
+        <div class="paths-grid">
 
-      <div class="section-label">Learning paths</div>
+            <div class="path-card">
+                <div class="path-number">01 / FOUNDATION</div>
+                <h3>Start from the basics</h3>
+                <p>Build a strong foundation in vocabulary, grammar and everyday expressions.</p>
+                <a href="#contact" class="path-link">Explore this path ↗</a>
+            </div>
 
-      <h2 class="section-title">
-        Find your starting point.
-      </h2>
+            <div class="path-card">
+                <div class="path-number">02 / COMMUNICATION</div>
+                <h3>Speak more naturally</h3>
+                <p>Improve your speaking skills and feel more comfortable in conversations.</p>
+                <a href="#contact" class="path-link">Explore this path ↗</a>
+            </div>
 
-      <p class="section-description">
-        Every learner has a different journey.
-        Choose the level that matches your current skills.
-      </p>
+            <div class="path-card">
+                <div class="path-number">03 / GROWTH</div>
+                <h3>Take it to the next level</h3>
+                <p>Expand your vocabulary and develop stronger communication skills.</p>
+                <a href="#contact" class="path-link">Explore this path ↗</a>
+            </div>
 
+        </div>
     </div>
-
-    <div class="paths-grid">
-
-      <div class="path-card">
-        <span class="path-level">BEGINNER · A1–A2</span>
-        <h3>Start with English</h3>
-        <p>
-          Build a strong foundation with essential vocabulary,
-          basic grammar, and simple everyday conversations.
-        </p>
-        <a href="#contact" class="path-link">Start learning ↗</a>
-      </div>
-
-      <div class="path-card">
-        <span class="path-level">INTERMEDIATE · B1–B2</span>
-        <h3>Grow Your Skills</h3>
-        <p>
-          Expand your vocabulary, improve fluency,
-          and become more comfortable in different situations.
-        </p>
-        <a href="#contact" class="path-link">Explore this level ↗</a>
-      </div>
-
-      <div class="path-card">
-        <span class="path-level">ADVANCED · C1–C2</span>
-        <h3>Master Communication</h3>
-        <p>
-          Refine your language skills, express complex ideas,
-          and communicate with greater precision.
-        </p>
-        <a href="#contact" class="path-link">Take the next step ↗</a>
-      </div>
-
-    </div>
-  </div>
 </section>
 
-<!-- =================================
-     AUDIENCE
-================================= -->
-
+<!-- AUDIENCE -->
 <section class="section audience">
+    <div class="section-container">
 
-  <div class="section-container audience-grid">
+        <div class="section-heading-center">
+            <div class="section-tag">MADE FOR YOUR AMBITIONS</div>
+            <h2 class="section-title">English for every next step.</h2>
+            <p class="section-description">
+                Whether you are starting out or ready to grow,
+                there is always a next step to take.
+            </p>
+        </div>
 
-    <div>
+        <div class="audience-grid">
 
-      <div class="section-label">Who is it for?</div>
+            <div class="audience-card">
+                <h3>For beginners</h3>
+                <p>Start building your English skills with a clear and comfortable learning journey.</p>
+            </div>
 
-      <h2 class="section-title">
-        Your goals. Your pace. Your progress.
-      </h2>
+            <div class="audience-card">
+                <h3>For students</h3>
+                <p>Strengthen your language skills and feel more confident using English.</p>
+            </div>
 
-      <p class="section-description">
-        Whether you are starting from the beginning or
-        improving existing skills, there is always room to grow.
-      </p>
+            <div class="audience-card">
+                <h3>For professionals</h3>
+                <p>Develop communication skills that support your career and ambitions.</p>
+            </div>
 
+        </div>
     </div>
-
-    <div class="audience-list">
-
-      <div class="audience-item">
-        <div class="feature-icon">♧</div>
-        <div>
-          <h3>Students</h3>
-          <p>Strengthen your knowledge and academic skills.</p>
-        </div>
-      </div>
-
-      <div class="audience-item">
-        <div class="feature-icon">✧</div>
-        <div>
-          <h3>Professionals</h3>
-          <p>Feel more confident in professional communication.</p>
-        </div>
-      </div>
-
-      <div class="audience-item">
-        <div class="feature-icon">◎</div>
-        <div>
-          <h3>Travel Lovers</h3>
-          <p>Prepare for new experiences around the world.</p>
-        </div>
-      </div>
-
-      <div class="audience-item">
-        <div class="feature-icon">↗</div>
-        <div>
-          <h3>Lifelong Learners</h3>
-          <p>Discover something new and keep growing.</p>
-        </div>
-      </div>
-
-    </div>
-  </div>
 </section>
 
-<!-- =================================
-     CTA
-================================= -->
-
+<!-- CTA -->
 <section class="cta">
+    <div class="cta-content">
+        <div class="section-tag">YOUR NEXT CHAPTER</div>
 
-  <h2>
-    Your next chapter starts with one new word.
-  </h2>
+        <h2>
+            Ready to take your English <span>UP?</span>
+        </h2>
 
-  <p>
-    Take the first step toward better English.
-    Start building the confidence to express yourself.
-  </p>
+        <p>
+            Every great journey begins with one step.
+            Make yours today and start building a more confident future.
+        </p>
 
-  <a href="#contact" class="primary-button">
-    Start Your Journey ↗
-  </a>
-
+        <a href="#contact" class="btn btn-primary">Start your journey ↗</a>
+    </div>
 </section>
 
-<!-- =================================
-     CONTACT
-================================= -->
-
+<!-- CONTACT -->
 <section class="section contact" id="contact">
-
-  <div class="section-container contact-grid">
-
-    <div>
-
-      <div class="section-label">Get in touch</div>
-
-      <h2 class="section-title">
-        Let's start a conversation.
-      </h2>
-
-      <p class="section-description">
-        Have a question or want to learn more about EnglishUp?
-        We'd love to hear from you.
-      </p>
-
-      <div class="contact-info">
+    <div class="section-container contact-grid">
 
         <div>
-          <strong>Email</strong>
-          hello@englishup.com
+            <div class="section-tag">LET'S CONNECT</div>
+            <h2 class="section-title">Let's make<br>things happen.</h2>
+
+            <p class="section-description">
+                Have a question or want to learn more?
+                Send us a message and let's talk about your English journey.
+            </p>
+
+            <div class="contact-details">
+                <div class="contact-detail">
+                    <div class="contact-icon">✉</div>
+                    hello@englishup.com
+                </div>
+
+                <div class="contact-detail">
+                    <div class="contact-icon">↗</div>
+                    Let's grow together
+                </div>
+            </div>
         </div>
 
-        <div>
-          <strong>Website</strong>
-          www.englishup.com
-        </div>
+        <form class="contact-form" action="mailto:hello@englishup.com" method="post" enctype="text/plain">
+            <input type="text" name="name" placeholder="Your name" required>
+            <input type="email" name="email" placeholder="Your email address" required>
+            <textarea name="message" placeholder="Tell us how we can help..." required></textarea>
+            <button type="submit" class="btn btn-primary">Send message ↗</button>
+        </form>
 
-        <div>
-          <strong>Location</strong>
-          Online learning — learn from anywhere
-        </div>
-
-      </div>
     </div>
-
-    <form class="contact-form"
-      action="mailto:hello@englishup.com"
-      method="post"
-      enctype="text/plain">
-
-      <h3>Send us a message</h3>
-
-      <label for="name">Your name</label>
-      <input type="text" id="name" name="Name"
-        placeholder="Enter your name" required>
-
-      <label for="email">Email address</label>
-      <input type="email" id="email" name="Email"
-        placeholder="Enter your email" required>
-
-      <label for="message">Your message</label>
-      <textarea id="message" name="Message"
-        placeholder="How can we help you?" required></textarea>
-
-      <button type="submit" class="primary-button">
-        Send Message ↗
-      </button>
-
-    </form>
-  </div>
 </section>
 
-<!-- =================================
-     FOOTER
-================================= -->
+<!-- FOOTER -->
+<footer>
+    <div class="footer-inner">
 
-<footer class="footer">
+        <div>
+            <a href="#" class="logo">English<span>UP</span>.</a>
+            <p class="footer-description">Learn. Grow. Speak.</p>
+        </div>
 
-  <div class="footer-top">
+        <div class="footer-links">
+            <a href="#about">About</a>
+            <a href="#features">Features</a>
+            <a href="#paths">Learning paths</a>
+            <a href="#contact">Contact</a>
+        </div>
 
-    <div>
-      <a href="#home" class="logo">English<span>Up.</span></a>
-      <p class="footer-text">
-        Learn today. Communicate tomorrow.
-      </p>
     </div>
 
-    <div class="footer-links">
-      <a href="#home">Home</a>
-      <a href="#about">About</a>
-      <a href="#features">Features</a>
-      <a href="#courses">Courses</a>
-      <a href="#contact">Contact</a>
+    <div class="footer-bottom">
+        © 2026 EnglishUP. All rights reserved.
     </div>
-
-  </div>
-
-  <div class="footer-bottom">
-    <span>© 2026 EnglishUp. All rights reserved.</span>
-    <span>Made for your next step.</span>
-  </div>
-
 </footer>
 
 </body>
